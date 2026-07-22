@@ -1,0 +1,13 @@
+# SO / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# temporários
+*.log
+*.tmp
+node_modules/
+.venv/
+__pycache__/

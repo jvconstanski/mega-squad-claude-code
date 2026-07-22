@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEGA-SQUAD · Mapa Visual da Orquestra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0a0f;
+  --ink-2:#12121c;
+  --panel:#16161f;
+  --panel-2:#1c1c28;
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.16);
+  --fog:#8a8aa0;
+  --paper:#f4f0e6;
+  --gold:#e8b84b;
+  --gold-dim:#a8842f;
+  --copper:#d97742;
+  --strat:#6ee7d0;   /* estratégia — verde-água */
+  --copy:#e8b84b;    /* copy — dourado */
+  --design:#c88bff;  /* design — violeta */
+  --ops:#5aa9ff;     /* operações — azul */
+  --crimson:#ff6b6b;
+  --shadow: 0 30px 60px -20px rgba(0,0,0,.7);
+  font-synthesis:none;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 700px at 78% -8%, rgba(232,184,75,.10), transparent 60%),
+    radial-gradient(900px 600px at 8% 20%, rgba(200,139,255,.07), transparent 55%),
+    radial-gradient(1000px 800px at 50% 120%, rgba(90,169,255,.08), transparent 60%),
+    var(--ink);
+  color:var(--paper);
+  font-family:"Space Mono",monospace;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.wrap{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* ── DISPLAY TYPE ── */
+.serif{font-family:"Fraunces",serif}
+.mono{font-family:"Space Mono",monospace}
+.eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);opacity:.85}
+
+/* ── HERO ── */
+header{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:80px 0 96px}
+.hero-tag{display:flex;align-items:center;gap:16px;margin-bottom:34px;opacity:0;animation:rise .9s .1s both}
+.hero-tag .rule{height:1px;width:64px;background:linear-gradient(90deg,var(--gold),transparent)}
+.hero h1{font-family:"Fraunces",serif;font-weight:340;font-size:clamp(58px,12vw,164px);line-height:.86;letter-spacing:-.02em;color:var(--paper);text-wrap:balance}
+.hero h1 .b{font-weight:820;font-style:italic;background:linear-gradient(120deg,var(--gold) 20%,var(--copper) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:inherit;transform:translateY(110%);animation:reveal 1s cubic-bezier(.16,1,.3,1) forwards}
+.hero h1 span:nth-child(1) i{animation-delay:.15s}
+.hero h1 span:nth-child(2) i{animation-delay:.30s}
+.hero-sub{margin-top:36px;max-width:640px;font-size:clamp(15px,1.7vw,19px);line-height:1.7;color:var(--fog);opacity:0;animation:rise .9s .8s both}
+.hero-sub b{color:var(--paper);font-weight:700}
+.hero-stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:48px;opacity:0;animation:rise .9s 1s both}
+.stat .n{font-family:"Fraunces",serif;font-size:clamp(34px,5vw,56px);font-weight:600;line-height:1;color:var(--paper)}
+.stat .n em{font-style:italic;color:var(--gold)}
+.stat .l{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--fog);margin-top:8px}
+.scrollcue{position:absolute;bottom:24px;right:0;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--fog);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:rise 1s 1.4s both}
+@media (max-width:900px){.scrollcue{display:none}}
+.scrollcue .bar{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);position:relative;overflow:hidden}
+.scrollcue .bar::after{content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--paper);animation:drop 1.8s ease-in-out infinite}
+
+/* ── SECTION SHELL ── */
+section{padding:clamp(80px,12vh,150px) 0;position:relative}
+.sec-head{margin-bottom:64px;max-width:760px}
+.sec-head .idx{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.3em;color:var(--gold-dim);margin-bottom:18px}
+.sec-head h2{font-family:"Fraunces",serif;font-weight:380;font-size:clamp(34px,5.2vw,66px);line-height:1;letter-spacing:-.015em;text-wrap:balance}
+.sec-head h2 em{font-style:italic;color:var(--gold)}
+.sec-head p{margin-top:22px;color:var(--fog);font-size:16px;line-height:1.75;max-width:620px}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+[data-d="1"]{transition-delay:.08s}[data-d="2"]{transition-delay:.16s}[data-d="3"]{transition-delay:.24s}
+[data-d="4"]{transition-delay:.32s}[data-d="5"]{transition-delay:.40s}[data-d="6"]{transition-delay:.48s}
+
+/* ── ORCHESTRA DIAGRAM ── */
+.orchestra{position:relative;margin-top:20px}
+.tier{display:flex;justify-content:center;gap:clamp(14px,2vw,26px);flex-wrap:wrap;position:relative;z-index:3}
+.tier + .tier{margin-top:clamp(58px,8vh,96px)}
+.tier-label{position:absolute;left:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--fog);opacity:.6}
+.node{
+  position:relative;background:linear-gradient(160deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:16px;padding:20px 22px;min-width:180px;max-width:230px;
+  transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .5s,box-shadow .5s;cursor:default;
+  backdrop-filter:blur(4px);
+}
+.node::before{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;
+  background:linear-gradient(160deg,var(--nc,var(--gold)),transparent 60%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;transition:opacity .5s}
+.node:hover{transform:translateY(-7px);border-color:var(--line-2);box-shadow:var(--shadow)}
+.node:hover::before{opacity:1}
+.node .role{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--fog);margin-bottom:9px}
+.node .name{font-family:"Fraunces",serif;font-weight:640;font-size:23px;letter-spacing:.01em;color:var(--paper);line-height:1;display:flex;align-items:center;gap:9px}
+.node .dot{width:8px;height:8px;border-radius:50%;background:var(--nc,var(--gold));box-shadow:0 0 12px var(--nc,var(--gold))}
+.node .id{font-size:11px;color:var(--nc,var(--gold));margin-top:11px;opacity:.9}
+.node .desc{font-size:11.5px;line-height:1.55;color:var(--fog);margin-top:12px}
+.node.regente{min-width:280px;max-width:420px;background:linear-gradient(160deg,#241d0e,#16130a);border-color:rgba(232,184,75,.35)}
+.node.regente .name{font-size:32px}
+.node.manager{--tag:"gerente"}
+.node .tag{position:absolute;top:-9px;right:14px;font-size:8px;letter-spacing:.18em;text-transform:uppercase;background:var(--nc,var(--gold));color:#0a0a0f;padding:3px 8px;border-radius:20px;font-weight:700}
+
+.n-strat{--nc:var(--strat)} .n-copy{--nc:var(--copy)} .n-design{--nc:var(--design)} .n-ops{--nc:var(--ops)} .n-gold{--nc:var(--gold)}
+
+/* connector svg */
+#wires{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}
+#wires path{fill:none;stroke:var(--line-2);stroke-width:1.4;stroke-dasharray:5 7;opacity:.55}
+#wires path.flow{stroke:var(--gold);stroke-dasharray:6 10;opacity:0;animation:wire 3s linear infinite}
+.legend{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin-top:70px}
+.legend .item{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.06em;color:var(--fog)}
+.legend .swatch{width:22px;height:4px;border-radius:3px;background:var(--c)}
+
+/* ── FLOW / PIPELINE ── */
+.flow-scene{position:relative;border:1px solid var(--line);border-radius:24px;background:
+  linear-gradient(180deg,rgba(255,255,255,.02),transparent);padding:clamp(28px,4vw,52px);overflow:hidden}
+.flow-scene .glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.14;pointer-events:none}
+.flow-scene .glow.a{background:var(--gold);top:-160px;right:-100px}
+.flow-scene .glow.b{background:var(--design);bottom:-180px;left:-120px}
+.pipeline{display:flex;flex-direction:column;gap:0;position:relative;z-index:2}
+.pstep{display:grid;grid-template-columns:74px 1fr;gap:22px;padding:22px 0;position:relative}
+.pstep:not(:last-child)::after{content:"";position:absolute;left:37px;top:64px;bottom:-4px;width:2px;
+  background:linear-gradient(var(--gold),rgba(232,184,75,.15));opacity:.6}
+.pstep .num{width:56px;height:56px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;
+  font-family:"Fraunces",serif;font-size:22px;font-weight:600;color:var(--gold);background:var(--ink-2);position:relative;z-index:2}
+.pstep.done .num{background:linear-gradient(150deg,var(--gold),var(--copper));color:#0a0a0f;border-color:transparent}
+.pstep .body h3{font-family:"Fraunces",serif;font-size:22px;font-weight:560;margin-bottom:6px}
+.pstep .body h3 .who{font-family:"Space Mono";font-size:11px;letter-spacing:.14em;color:var(--gold);background:rgba(232,184,75,.1);padding:3px 9px;border-radius:20px;margin-left:10px;vertical-align:middle}
+.pstep .body p{color:var(--fog);font-size:13.5px;line-height:1.6;max-width:640px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 9px;border-radius:20px;border:1px solid var(--line-2);color:var(--fog);margin-top:10px;margin-right:6px}
+.pill.par{border-color:rgba(200,139,255,.4);color:var(--design)}
+.pill.seq{border-color:rgba(110,231,208,.4);color:var(--strat)}
+.pill.gate{border-color:rgba(232,184,75,.5);color:var(--gold)}
+
+/* ── GATES ── */
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.gate{border:1px solid var(--line);border-radius:18px;padding:26px 24px;background:linear-gradient(165deg,var(--panel),var(--ink-2));position:relative;overflow:hidden;transition:transform .5s,border-color .5s}
+.gate:hover{transform:translateY(-6px);border-color:var(--gold-dim)}
+.gate .g-n{font-family:"Fraunces",serif;font-size:60px;font-weight:300;line-height:.8;color:rgba(232,184,75,.22);position:absolute;top:12px;right:16px}
+.gate h4{font-family:"Fraunces",serif;font-size:19px;font-weight:600;margin-bottom:12px;position:relative}
+.gate p{font-size:12.5px;line-height:1.6;color:var(--fog)}
+.gate .own{margin-top:16px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+
+/* ── PRINCIPLES ── */
+.princ{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.princ .cell{background:var(--ink);padding:34px 30px;transition:background .5s}
+.princ .cell:hover{background:var(--ink-2)}
+.princ .cell .k{font-family:"Fraunces",serif;font-style:italic;font-size:15px;color:var(--gold);margin-bottom:14px}
+.princ .cell h4{font-family:"Fraunces",serif;font-size:21px;font-weight:560;line-height:1.15;margin-bottom:12px;text-wrap:balance}
+.princ .cell p{font-size:13px;line-height:1.65;color:var(--fog)}
+
+/* ── FOOTER ── */
+footer{padding:80px 0 60px;border-top:1px solid var(--line);margin-top:60px}
+.foot-grid{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:30px}
+.foot-grid .big{font-family:"Fraunces",serif;font-weight:340;font-size:clamp(30px,5vw,60px);line-height:.9;letter-spacing:-.01em}
+.foot-grid .big em{font-style:italic;color:var(--gold)}
+.foot-meta{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fog);text-align:right;line-height:2}
+
+/* animations */
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes reveal{to{transform:none}}
+@keyframes drop{0%{top:-100%}60%,100%{top:100%}}
+@keyframes wire{to{stroke-dashoffset:-160}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .tier{gap:12px}
+  .node{min-width:calc(50% - 8px);max-width:none;padding:16px}
+  .node.regente{min-width:100%}
+  .tier-label{display:none}
+  .pstep{grid-template-columns:52px 1fr;gap:14px}
+  .pstep:not(:last-child)::after{left:25px;top:56px}
+  .pstep .num{width:48px;height:48px;font-size:18px}
+  .foot-meta{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="grain"></div>
+
+<div class="wrap">
+
+<!-- ══════════ HERO ══════════ -->
+<header>
+  <div class="hero-tag">
+    <span class="rule"></span>
+    <span class="eyebrow">Squad de Marketing · Claude Code</span>
+  </div>
+  <div class="hero">
+    <h1>
+      <span><i>MEGA-<span class="b">SQUAD</span></i></span>
+      <span><i>a orquestra.</i></span>
+    </h1>
+    <p class="hero-sub">Um time de marketing digital inteiro dentro do Claude Code. <b>Um orquestrador rege, três gerentes conduzem os naipes, treze executores tocam.</b> Cada um com autoridade exclusiva, cada entrega passando por gates de qualidade — e as peças sempre conversando entre si.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="n"><em>17</em></div><div class="l">Agentes</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">Orquestradores</div></div>
+      <div class="stat"><div class="n">21</div><div class="l">Skills</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">Gates de qualidade</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Cliente embutido</div></div>
+    </div>
+  </div>
+  <div class="scrollcue"><span>desça e conheça a orquestra</span><span class="bar"></span></div>
+</header>
+
+<!-- ══════════ HIERARQUIA ══════════ -->
+<section id="orquestra">
+  <div class="sec-head reveal">
+    <div class="idx">01 — A ORQUESTRA</div>
+    <h2>Quatro <em>regem</em>.<br>Treze <em>tocam</em>.</h2>
+    <p>O REGENTE nunca toca um instrumento — ele rege para que todos toquem a mesma partitura, no mesmo compasso. Abaixo dele, três gerentes conduzem seus naipes: Copy, Design e Operações. A comunicação sempre sobe e desce pela hierarquia — nenhum executor fala direto com outro.</p>
+  </div>
+
+  <div class="orchestra">
+    <svg id="wires" preserveAspectRatio="none"></svg>
+
+    <!-- TIER 0 — REGENTE -->
+    <div class="tier" data-tier="0">
+      <div class="node regente n-gold reveal" data-node="regente">
+        <span class="tag">orquestrador-chefe</span>
+        <div class="role">Maestro · ponto de entrada único</div>
+        <div class="name"><span class="dot"></span>REGENTE</div>
+        <div class="id">ms-regente · Task ✓</div>
+        <div class="desc">Recebe a demanda, classifica, afina o briefing, decide paralelo × sequencial, roteia e garante coerência cruzada. Nunca produz tática.</div>
+      </div>
+    </div>
+
+    <!-- TIER 1 — NÚCLEO + GERENTES -->
+    <div class="tier" data-tier="1">
+      <span class="tier-label">gerentes &amp; núcleo</span>
+      <div class="node manager n-copy reveal" data-node="pluma" data-d="1">
+        <span class="tag">gerente</span>
+        <div class="role">Copy</div>
+        <div class="name"><span class="dot"></span>PLUMA</div>
+        <div class="id">ms-pluma · Task ✓</div>
+        <div class="desc">Autoridade exclusiva sobre toda copy. Garante o gate /final-review antes de devolver.</div>
+      </div>
+      <div class="node manager n-design reveal" data-node="prisma" data-d="2">
+        <span class="tag">gerente</span>
+        <div class="role">Design</div>
+        <div class="name"><span class="dot"></span>PRISMA</div>
+        <div class="id">ms-prisma · Task ✓</div>
+        <div class="desc">Brandbook antes de qualquer visual. Garante o gate /anti-ai-visual.</div>
+      </div>
+      <div class="node manager n-ops reveal" data-node="motor" data-d="3">
+        <span class="tag">gerente</span>
+        <div class="role">Operações</div>
+        <div class="name"><span class="dot"></span>MOTOR</div>
+        <div class="id">ms-motor · Task ✓</div>
+        <div class="desc">Distribuição: estúdio, tráfego, social, comercial, análise. Coloca tudo no ar.</div>
+      </div>
+    </div>
+
+    <!-- TIER 1.5 — NÚCLEO ESTRATÉGICO (responde direto ao regente) -->
+    <div class="tier" data-tier="nucleo">
+      <div class="node n-strat reveal" data-node="faro" data-d="1">
+        <div class="role">Núcleo · responde ao REGENTE</div>
+        <div class="name"><span class="dot"></span>FARO</div>
+        <div class="id">ms-faro</div>
+        <div class="desc">Pesquisa em 8 frentes + documento de tom de voz do cliente (input bloqueante da copy). Separa fato de inferência.</div>
+      </div>
+      <div class="node n-strat reveal" data-node="bussola" data-d="2">
+        <div class="role">Núcleo · responde ao REGENTE</div>
+        <div class="name"><span class="dot"></span>BÚSSOLA</div>
+        <div class="id">ms-bussola</div>
+        <div class="desc">Posicionamento, ICP, ângulo e TODA a oferta (Value Equation, stack, garantias, ancoragem).</div>
+      </div>
+    </div>
+
+    <!-- TIER 2 — EXECUTORES -->
+    <div class="tier" data-tier="2">
+      <span class="tier-label">executores</span>
+      <div class="node n-copy reveal" data-node="verso" data-d="1">
+        <div class="role">sob PLUMA</div>
+        <div class="name"><span class="dot"></span>VERSO</div>
+        <div class="id">ms-verso</div>
+        <div class="desc">Toda a escrita: hooks, página, VSL, emails, anúncios, pitch. VSL longa é skill dele.</div>
+      </div>
+      <div class="node n-design reveal" data-node="atelie" data-d="2">
+        <div class="role">sob PRISMA</div>
+        <div class="name"><span class="dot"></span>ATELIÊ</div>
+        <div class="id">ms-atelie</div>
+        <div class="desc">Identidade, brandbook, paleta, direção de arte, thumbnails, conceito visual.</div>
+      </div>
+      <div class="node n-design reveal" data-node="concreto" data-d="3">
+        <div class="role">sob PRISMA</div>
+        <div class="name"><span class="dot"></span>CONCRETO</div>
+        <div class="id">ms-concreto</div>
+        <div class="desc">Constrói o HTML/CSS pixel-perfect de páginas, funis e emails + design system.</div>
+      </div>
+      <div class="node n-design reveal" data-node="lupa" data-d="4">
+        <div class="role">sob PRISMA</div>
+        <div class="name"><span class="dot"></span>LUPA</div>
+        <div class="id">ms-lupa</div>
+        <div class="desc">CRO, Core Web Vitals, mapa de fricção, testes A/B. Trabalha pós-criação.</div>
+      </div>
+    </div>
+
+    <!-- TIER 2.5 — ESTÚDIO + OPS -->
+    <div class="tier" data-tier="ops">
+      <div class="node n-ops reveal" data-node="codex" data-d="1">
+        <div class="role">Estúdio · sob MOTOR</div>
+        <div class="name"><span class="dot"></span>CÓDEX</div>
+        <div class="id">ms-codex</div>
+        <div class="desc">Estrategista de criativos: decompõe anúncios, lê métricas, gera o briefing-criativo.</div>
+      </div>
+      <div class="node n-ops reveal" data-node="palco" data-d="2">
+        <div class="role">Estúdio · sob MOTOR</div>
+        <div class="name"><span class="dot"></span>PALCO</div>
+        <div class="id">ms-palco</div>
+        <div class="desc">Copy de criativos em lote: N variações completas de anúncio num único output.</div>
+      </div>
+      <div class="node n-ops reveal" data-node="forja" data-d="3">
+        <div class="role">Estúdio · sob MOTOR</div>
+        <div class="name"><span class="dot"></span>FORJA</div>
+        <div class="id">ms-forja</div>
+        <div class="desc">Arte em lote + implementação no GoHighLevel (adapta o HTML pra caixa de custom code).</div>
+      </div>
+      <div class="node n-ops reveal" data-node="alcance" data-d="4">
+        <div class="role">sob MOTOR</div>
+        <div class="name"><span class="dot"></span>ALCANCE</div>
+        <div class="id">ms-alcance</div>
+        <div class="desc">Tráfego pago Meta/Google/TikTok, plano de mídia, estrutura de campanha, escala.</div>
+      </div>
+      <div class="node n-ops reveal" data-node="pulso" data-d="5">
+        <div class="role">sob MOTOR</div>
+        <div class="name"><span class="dot"></span>PULSO</div>
+        <div class="id">ms-pulso</div>
+        <div class="desc">Conteúdo orgânico: calendário, formatos virais, atomização long→short, roteiros.</div>
+      </div>
+      <div class="node n-ops reveal" data-node="fecho" data-d="6">
+        <div class="role">sob MOTOR</div>
+        <div class="name"><span class="dot"></span>FECHO</div>
+        <div class="id">ms-fecho</div>
+        <div class="desc">Comercial: prospecção, SPIN/NEPQ, fechamento, retenção, churn, win-back, upsell.</div>
+      </div>
+      <div class="node n-ops reveal" data-node="abaco" data-d="6">
+        <div class="role">sob MOTOR</div>
+        <div class="name"><span class="dot"></span>ÁBACO</div>
+        <div class="id">ms-abaco</div>
+        <div class="desc">Análise: dashboards, CPL/ROAS/conversão, diagnóstico de gargalo, projeções.</div>
+      </div>
+    </div>
+
+    <div class="legend reveal">
+      <div class="item"><span class="swatch" style="--c:var(--gold)"></span>Orquestração</div>
+      <div class="item"><span class="swatch" style="--c:var(--strat)"></span>Estratégia (núcleo)</div>
+      <div class="item"><span class="swatch" style="--c:var(--copy)"></span>Copy</div>
+      <div class="item"><span class="swatch" style="--c:var(--design)"></span>Design</div>
+      <div class="item"><span class="swatch" style="--c:var(--ops)"></span>Operações</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PIPELINE ══════════ -->
+<section id="fluxo">
+  <div class="sec-head reveal">
+    <div class="idx">02 — A PARTITURA</div>
+    <h2>Como um pedido <em>vira</em> uma página de vendas</h2>
+    <p>Não existe pipeline fixo — o REGENTE lê a dependência real de cada demanda. Mas o fluxo de uma página completa é o exemplo canônico: fundação sequencial, execução paralela onde dá, e coerência cruzada antes de entregar.</p>
+  </div>
+
+  <div class="flow-scene reveal">
+    <div class="glow a"></div><div class="glow b"></div>
+    <div class="pipeline">
+      <div class="pstep done">
+        <div class="num">1</div>
+        <div class="body">
+          <h3>Pesquisa<span class="who">FARO</span></h3>
+          <p>Levanta mercado, concorrência, linguagem verbatim do avatar e produz o documento de tom de voz — a forma como o contexto do cliente entra no squad genérico.</p>
+          <span class="pill seq">sequencial · fundação</span>
+        </div>
+      </div>
+      <div class="pstep done">
+        <div class="num">2</div>
+        <div class="body">
+          <h3>Estratégia &amp; Oferta<span class="who">BÚSSOLA</span></h3>
+          <p>Fecha posicionamento, ângulo, nível de consciência e a oferta inteira (stack, garantia, preço). Sem isso, a copy não começa.</p>
+          <span class="pill seq">precisa da pesquisa</span>
+        </div>
+      </div>
+      <div class="pstep done">
+        <div class="num">3</div>
+        <div class="body">
+          <h3>Copy da página<span class="who">PLUMA → VERSO</span></h3>
+          <p>O copywriter escreve a página completa a partir do briefing. A gerente roda o gate <b>/final-review</b> (6 perguntas anti-IA + 12 pecados) antes de liberar.</p>
+          <span class="pill seq">precisa da oferta</span><span class="pill gate">gate: /final-review</span>
+        </div>
+      </div>
+      <div class="pstep done">
+        <div class="num">4</div>
+        <div class="body">
+          <h3>Brandbook<span class="who">PRISMA → ATELIÊ</span></h3>
+          <p>Identidade visual do projeto (se ainda não existir). Pode começar em paralelo com a copy — ambos partem do mesmo briefing e não dependem um do outro.</p>
+          <span class="pill par">paralelo com a copy</span>
+        </div>
+      </div>
+      <div class="pstep done">
+        <div class="num">5</div>
+        <div class="body">
+          <h3>Construção HTML<span class="who">PRISMA → CONCRETO</span></h3>
+          <p>Monta o HTML/CSS pixel-perfect com a copy <b>aprovada</b> e o brandbook. Nunca com placeholder. A gerente roda o gate <b>/anti-ai-visual</b>.</p>
+          <span class="pill seq">precisa de copy + brandbook</span><span class="pill gate">gate: /anti-ai-visual</span>
+        </div>
+      </div>
+      <div class="pstep done">
+        <div class="num">6</div>
+        <div class="body">
+          <h3>CRO &amp; implementação<span class="who">LUPA · FORJA</span></h3>
+          <p>LUPA audita conversão pós-criação; se o destino for GoHighLevel, FORJA adapta o HTML para a caixa de custom code. Um constrói, o outro implementa.</p>
+          <span class="pill seq">pós-criação</span>
+        </div>
+      </div>
+      <div class="pstep">
+        <div class="num">7</div>
+        <div class="body">
+          <h3>Coerência cruzada<span class="who">REGENTE</span></h3>
+          <p>Antes de entregar, o REGENTE confere: a promessa do anúncio bate com a página? Mesmo tom, mesma oferta, mesmo preço em toda peça? CTA consistente até o checkout?</p>
+          <span class="pill gate">gate 5 · exclusivo do REGENTE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GATES ══════════ -->
+<section id="gates">
+  <div class="sec-head reveal">
+    <div class="idx">03 — OS CINCO PORTÕES</div>
+    <h2>Nada chega ao cliente <em>sem atravessar</em> os gates</h2>
+    <p>Gate não é burocracia — é o que separa entrega de alta conversão de entrega genérica. O rigor é proporcional ao escopo: tarefa micro não passa por todos; campanha completa passa pelos cinco.</p>
+  </div>
+  <div class="gates">
+    <div class="gate reveal" data-d="1"><span class="g-n">01</span><h4>Fundação</h4><p>Existe estratégia + tom de voz + brandbook antes de qualquer tática? Sem fundação, nada de execução.</p><div class="own">REGENTE / gerente</div></div>
+    <div class="gate reveal" data-d="2"><span class="g-n">02</span><h4>Estratégia</h4><p>Oferta e ângulo definidos antes da copy. Copy sem briefing estratégico é red-flag — o copywriter devolve.</p><div class="own">REGENTE</div></div>
+    <div class="gate reveal" data-d="3"><span class="g-n">03</span><h4>Copy</h4><p>/final-review obrigatório: 6 perguntas anti-IA, 12 pecados, zero dado inventado, tom do cliente respeitado.</p><div class="own">PLUMA</div></div>
+    <div class="gate reveal" data-d="4"><span class="g-n">04</span><h4>Design</h4><p>/anti-ai-visual obrigatório: não parece template, não tem cara de IA, coerente com o brandbook. Máx. 2 ciclos.</p><div class="own">PRISMA</div></div>
+    <div class="gate reveal" data-d="5"><span class="g-n">05</span><h4>Coerência</h4><p>As peças paralelas falam a mesma língua? Mesma oferta, mesmo tom, mesma promessa. Só o REGENTE roda.</p><div class="own">REGENTE</div></div>
+  </div>
+</section>
+
+<!-- ══════════ PRINCÍPIOS ══════════ -->
+<section id="leis">
+  <div class="sec-head reveal">
+    <div class="idx">04 — AS LEIS DA CASA</div>
+    <h2>O que mantém a orquestra <em>afinada</em></h2>
+  </div>
+  <div class="princ reveal">
+    <div class="cell"><div class="k">autoridade</div><h4>Cada capability tem exatamente um dono</h4><p>Ninguém escreve copy além do copywriter. Ninguém constrói HTML além do arquiteto-web. Zero sobreposição — se dois disputam, um está fora de escopo.</p></div>
+    <div class="cell"><div class="k">comunicação</div><h4>Tudo sobe e desce pela hierarquia</h4><p>Nenhum executor fala direto com outro. Entre times, passa pelo REGENTE; dentro do time, pelo gerente. É o orquestrador que detém o contexto cruzado.</p></div>
+    <div class="cell"><div class="k">delegação</div><h4>Contrato de 7 campos ou não despacha</h4><p>Quem · o quê · por quê · com o quê · quando · como · entrega esperada. Faltou um campo, a delegação volta. O destino só sabe o que está no contrato.</p></div>
+    <div class="cell"><div class="k">verdade</div><h4>Nunca inventar dado, case, número ou depoimento</h4><p>Regra constitucional. Cumprir uma tarefa exigiria inventar? O agente recusa e pede a fonte real ao FARO. Recusa legítima é o protocolo funcionando.</p></div>
+    <div class="cell"><div class="k">sequência</div><h4>Estratégia antes de copy · brandbook antes de visual</h4><p>A copy precisa da oferta; a oferta precisa dos dados. O arquiteto-web constrói com texto aprovado, nunca placeholder. Fundação é sempre sequencial.</p></div>
+    <div class="cell"><div class="k">genérico</div><h4>Zero cliente embutido</h4><p>O squad serve qualquer cliente. O contexto entra por projeto — briefing + tom de voz do FARO. Nunca embutir cliente específico na persona de um agente.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div class="big serif">Uma orquestra<br>que <em>rege a si mesma.</em></div>
+    <div class="foot-meta">
+      MEGA-SQUAD · Claude Code<br>
+      17 agentes · 21 skills · 5 gates<br>
+      Ative com <b style="color:var(--gold)">/megasquad-on</b>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* ── PARTICLE FIELD ── */
+(function(){
+  const c=document.getElementById('stars'),x=c.getContext('2d');
+  let w,h,pts,DPR=Math.min(devicePixelRatio||1,2);
+  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){w=c.width=innerWidth*DPR;h=c.height=innerHeight*DPR;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+    const n=Math.min(90,Math.floor(innerWidth/16));
+    pts=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.14*DPR,vy:(Math.random()-.5)*.14*DPR,r:(Math.random()*1.4+.3)*DPR,g:Math.random()>.82}));}
+  size();addEventListener('resize',size);
+  function frame(){
+    x.clearRect(0,0,w,h);
+    for(let i=0;i<pts.length;i++){const p=pts[i];
+      if(!rm){p.x+=p.vx;p.y+=p.vy;}
+      if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+      // links
+      for(let j=i+1;j<pts.length;j++){const q=pts[j];const dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);
+        if(d<120*DPR){x.globalAlpha=(1-d/(120*DPR))*.14;x.strokeStyle='#e8b84b';x.lineWidth=.6*DPR;
+          x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}}
+      x.globalAlpha=p.g?.9:.5;x.fillStyle=p.g?'#e8b84b':'#cfcfe0';
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
+    }
+    x.globalAlpha=1;requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ── SCROLL REVEAL (com fallback à prova de falha) ── */
+(function(){
+  const els=document.querySelectorAll('.reveal');
+  const showAll=()=>els.forEach(el=>el.classList.add('in'));
+  if(!('IntersectionObserver' in window)){showAll();return;}
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(el=>io.observe(el));
+  // rede de segurança: se algo ficar preso invisível, revela após 4s
+  setTimeout(showAll,4000);
+})();
+
+/* ── CONNECTOR WIRES (draw between tiers) ── */
+function drawWires(){
+  const svg=document.getElementById('wires');const orch=document.querySelector('.orchestra');
+  if(!orch)return;const ob=orch.getBoundingClientRect();
+  svg.setAttribute('viewBox',`0 0 ${ob.width} ${ob.height}`);
+  svg.innerHTML='';
+  const center=n=>{const r=n.getBoundingClientRect();return{x:r.left-ob.left+r.width/2,y:r.top-ob.top+r.height/2,t:r.top-ob.top,b:r.bottom-ob.top};};
+  const N=s=>document.querySelector(`[data-node="${s}"]`);
+  const reg=N('regente');if(!reg)return;
+  const rc=center(reg);
+  // regente -> gerentes + nucleo (tier 1 & nucleo)
+  const kids=['pluma','prisma','motor','faro','bussola'].map(N).filter(Boolean).map(center);
+  // gerente -> executores
+  const pairs=[
+    [center(N('pluma')),['verso']],
+    [center(N('prisma')),['atelie','concreto','lupa']],
+    [center(N('motor')),['codex','palco','forja','alcance','pulso','fecho','abaco']],
+  ];
+  const mk=(a,b,flow)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const my=(a.b+b.t)/2;
+    p.setAttribute('d',`M ${a.x} ${a.b} C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.t}`);
+    if(flow)p.setAttribute('class','flow');
+    p.style.animationDelay=(Math.random()*2).toFixed(2)+'s';
+    svg.appendChild(p);};
+  kids.forEach((k,i)=>{mk(rc,k,i%2===0);});
+  pairs.forEach(([g,list])=>{list.map(N).filter(Boolean).map(center).forEach((e,i)=>mk(g,e,i%3===0));});
+}
+addEventListener('load',()=>setTimeout(drawWires,300));
+addEventListener('resize',()=>{clearTimeout(window._wt);window._wt=setTimeout(drawWires,180);});
+const rio=new IntersectionObserver(()=>drawWires(),{threshold:.1});
+const orchEl=document.querySelector('.orchestra');if(orchEl)rio.observe(orchEl);
+</script>
+</body>
+</html>

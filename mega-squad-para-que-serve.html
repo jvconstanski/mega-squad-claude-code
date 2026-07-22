@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEGA-SQUAD · Para que serve, quando e como usar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2ede1;
+  --paper-2:#e9e2d2;
+  --card:#fbf8f1;
+  --ink:#161310;
+  --ink-2:#3a342c;
+  --muted:#6b6255;
+  --line:rgba(22,19,16,.12);
+  --line-2:rgba(22,19,16,.22);
+  --gold:#b3862a;
+  --gold-2:#d4a63e;
+  --copper:#b7592f;
+  --forest:#2f5d4a;
+  --plum:#5a3b6e;
+  --ocean:#25567e;
+  --shadow:0 24px 50px -22px rgba(22,19,16,.30);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Space Grotesk",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  line-height:1.55;
+}
+.paper-tex{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");}
+.wrap{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:0 26px}
+.serif{font-family:"Fraunces",serif}
+.mono{font-family:"Space Mono",monospace}
+a{color:inherit}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:50;background:rgba(242,237,225,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1160px;margin:0 auto;padding:15px 26px;display:flex;align-items:center;justify-content:space-between}
+nav .brand{font-family:"Fraunces",serif;font-weight:700;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+nav .brand .glyph{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold-2),var(--copper));box-shadow:0 0 0 3px rgba(179,134,42,.16)}
+nav .links{display:flex;gap:26px;font-size:13px;font-weight:500}
+nav .links a{color:var(--muted);text-decoration:none;transition:color .3s;position:relative}
+nav .links a:hover{color:var(--ink)}
+nav .cta{font-family:"Space Mono";font-size:12px;background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:30px;text-decoration:none;transition:transform .3s,background .3s}
+nav .cta:hover{transform:translateY(-2px);background:var(--gold)}
+@media(max-width:800px){nav .links{display:none}}
+
+/* ── HERO ── */
+.hero{padding:clamp(70px,13vh,150px) 0 clamp(50px,8vh,90px);position:relative}
+.hero .kicker{font-family:"Space Mono";font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;display:flex;align-items:center;gap:14px}
+.hero .kicker::before{content:"";width:44px;height:1px;background:var(--gold)}
+.hero h1{font-family:"Fraunces",serif;font-weight:360;font-size:clamp(44px,8vw,104px);line-height:.94;letter-spacing:-.02em;max-width:15ch;text-wrap:balance}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--copper)}
+.hero h1 .u{position:relative;white-space:nowrap}
+.hero h1 .u::after{content:"";position:absolute;left:0;bottom:.08em;width:100%;height:.09em;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:uline 1s .8s cubic-bezier(.16,1,.3,1) forwards}
+.hero .lead{margin-top:34px;font-size:clamp(17px,2.1vw,22px);line-height:1.6;color:var(--ink-2);max-width:60ch;font-weight:400}
+.hero .lead b{color:var(--ink);font-weight:600}
+.hero .actions{margin-top:44px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{font-family:"Space Mono";font-size:14px;padding:15px 26px;border-radius:34px;text-decoration:none;font-weight:700;transition:transform .3s,box-shadow .3s;display:inline-flex;align-items:center;gap:10px}
+.btn.p{background:var(--ink);color:var(--paper)}
+.btn.p:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.btn.s{border:1px solid var(--line-2);color:var(--ink)}
+.btn.s:hover{border-color:var(--gold);color:var(--gold)}
+.hero-cards{margin-top:70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.hero-cards .hc{background:var(--card);padding:24px 22px}
+.hero-cards .hc .n{font-family:"Fraunces",serif;font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1;color:var(--ink)}
+.hero-cards .hc .n em{font-style:italic;color:var(--gold)}
+.hero-cards .hc .t{font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.02em}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+[data-d="1"]{transition-delay:.06s}[data-d="2"]{transition-delay:.14s}[data-d="3"]{transition-delay:.22s}[data-d="4"]{transition-delay:.30s}[data-d="5"]{transition-delay:.38s}[data-d="6"]{transition-delay:.46s}
+
+/* ── SECTION ── */
+section{padding:clamp(64px,10vh,120px) 0;position:relative}
+.band{background:var(--paper-2)}
+.head{max-width:720px;margin-bottom:56px}
+.head .lbl{font-family:"Space Mono";font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.head h2{font-family:"Fraunces",serif;font-weight:380;font-size:clamp(30px,4.6vw,56px);line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+.head h2 em{font-style:italic;color:var(--copper)}
+.head p{margin-top:18px;color:var(--muted);font-size:16px;line-height:1.7;max-width:600px}
+
+/* ── PROBLEM / SOLUTION SPLIT ── */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:800px){.split{grid-template-columns:1fr}}
+.pane{border:1px solid var(--line);border-radius:20px;padding:34px 32px;background:var(--card)}
+.pane.dark{background:var(--ink);color:var(--paper);border-color:transparent}
+.pane .ph{font-family:"Space Mono";font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.pane.dark .ph{color:var(--gold-2)}
+.pane .ph .mk{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:14px}
+.pane .li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.pane.dark .li{border-color:rgba(255,255,255,.12)}
+.pane .li:first-of-type{border-top:none}
+.pane .li .ic{flex:none;font-family:"Fraunces",serif;font-weight:700;font-size:15px;color:var(--copper);width:20px}
+.pane.dark .li .ic{color:var(--gold-2)}
+
+/* ── USE CASES ── */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.case{border:1px solid var(--line);border-radius:20px;padding:32px 30px;background:var(--card);position:relative;overflow:hidden;transition:transform .5s,box-shadow .5s,border-color .5s}
+.case:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:var(--line-2)}
+.case .tone{position:absolute;top:0;left:0;width:100%;height:4px;background:var(--tc,var(--gold))}
+.case .say{font-family:"Fraunces",serif;font-style:italic;font-weight:500;font-size:20px;line-height:1.3;color:var(--ink);margin-bottom:18px;text-wrap:balance}
+.case .say::before{content:"“";color:var(--tc,var(--gold));font-weight:700}
+.case .say::after{content:"”";color:var(--tc,var(--gold));font-weight:700}
+.case .flow-mini{font-family:"Space Mono";font-size:12.5px;line-height:1.9;color:var(--muted)}
+.case .flow-mini b{color:var(--tc,var(--gold));font-weight:700}
+.case .who{margin-top:18px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ── HOW: MODES ── */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:800px){.modes{grid-template-columns:1fr}}
+.mode{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.mode .top{padding:26px 28px 20px}
+.mode .num{font-family:"Fraunces",serif;font-size:44px;font-weight:300;color:var(--gold);line-height:.8}
+.mode h3{font-family:"Fraunces",serif;font-size:22px;font-weight:600;margin:14px 0 8px}
+.mode p{font-size:14px;color:var(--muted);line-height:1.6}
+.mode .code{background:var(--ink);color:var(--paper);font-family:"Space Mono";font-size:13px;padding:18px 20px;line-height:1.6;border-top:1px solid var(--line)}
+.mode .code .cm{color:#9a927f}
+.mode .code .hl{color:var(--gold-2)}
+
+/* ── STEPS ── */
+.steps{counter-reset:s;display:flex;flex-direction:column;gap:0}
+.step{display:grid;grid-template-columns:64px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.step:first-child{border-top:none}
+.step .mk{counter-increment:s;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:600;font-size:20px}
+.step .mk::before{content:counter(s,decimal-leading-zero)}
+.step h3{font-family:"Fraunces",serif;font-size:21px;font-weight:560;margin-bottom:7px}
+.step p{color:var(--muted);font-size:15px;line-height:1.65;max-width:640px}
+.step code{font-family:"Space Mono";background:var(--paper-2);padding:2px 8px;border-radius:6px;font-size:13px;color:var(--copper)}
+
+/* ── DONT / DO ── */
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:800px){.rules-grid{grid-template-columns:1fr}}
+.rbox{border-radius:20px;padding:30px 30px;border:1px solid var(--line)}
+.rbox.do{background:linear-gradient(160deg,rgba(47,93,74,.08),transparent);border-color:rgba(47,93,74,.28)}
+.rbox.dont{background:linear-gradient(160deg,rgba(183,89,47,.08),transparent);border-color:rgba(183,89,47,.28)}
+.rbox h4{font-family:"Fraunces",serif;font-size:20px;font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.rbox.do h4{color:var(--forest)}.rbox.dont h4{color:var(--copper)}
+.rbox .r{display:flex;gap:12px;padding:11px 0;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.rbox .r .s{flex:none;font-weight:700}
+.rbox.do .r .s{color:var(--forest)}.rbox.dont .r .s{color:var(--copper)}
+
+/* ── CTA FINAL ── */
+.final{background:var(--ink);color:var(--paper);border-radius:28px;padding:clamp(46px,7vw,84px);text-align:center;position:relative;overflow:hidden}
+.final .aura{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(100px);opacity:.22;background:var(--gold);top:-200px;left:50%;transform:translateX(-50%);pointer-events:none}
+.final h2{font-family:"Fraunces",serif;font-weight:360;font-size:clamp(32px,5.4vw,64px);line-height:1;letter-spacing:-.015em;position:relative;text-wrap:balance}
+.final h2 em{font-style:italic;color:var(--gold-2)}
+.final p{margin:22px auto 0;max-width:52ch;color:#cfc6b6;font-size:16px;line-height:1.7;position:relative}
+.final .cmd{margin-top:38px;display:inline-flex;align-items:center;gap:14px;font-family:"Space Mono";font-size:clamp(16px,2.4vw,22px);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:16px 28px;border-radius:16px;position:relative}
+.final .cmd .dot{width:9px;height:9px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 14px var(--gold-2);animation:blink 1.6s ease-in-out infinite}
+.final .cmd b{color:var(--gold-2)}
+
+footer{padding:52px 0;text-align:center;font-family:"Space Mono";font-size:12px;color:var(--muted);letter-spacing:.08em}
+footer b{color:var(--ink)}
+
+@keyframes uline{to{transform:scaleX(1)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .u::after{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+<div class="paper-tex"></div>
+
+<nav>
+  <div class="in">
+    <div class="brand"><span class="glyph"></span>MEGA-SQUAD</div>
+    <div class="links">
+      <a href="#porque">Pra que serve</a>
+      <a href="#quando">Quando usar</a>
+      <a href="#como">Como usar</a>
+      <a href="#regras">Regras</a>
+    </div>
+    <a class="cta mono" href="#comecar">/megasquad-on</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="kicker">Squad de Marketing · Claude Code</div>
+  <h1 class="serif">Um time de marketing digital <em>inteiro</em>, <span class="u">num comando.</span></h1>
+  <p class="lead">O MEGA-SQUAD transforma o Claude Code num time de marketing de alta conversão: <b>1 orquestrador, 3 gerentes e 13 especialistas</b>. Você descreve a demanda em português; ele diagnostica, monta o plano, delega ao dono certo e entrega — com estratégia antes de copy, brandbook antes de visual e revisão antes de tudo.</p>
+  <div class="actions">
+    <a class="btn p" href="#comecar">Como começar →</a>
+    <a class="btn s" href="#quando">Ver casos de uso</a>
+  </div>
+  <div class="hero-cards">
+    <div class="hc"><div class="n"><em>17</em></div><div class="t">agentes especializados</div></div>
+    <div class="hc"><div class="n">4</div><div class="t">orquestradores</div></div>
+    <div class="hc"><div class="n">21</div><div class="t">skills de copy &amp; design</div></div>
+    <div class="hc"><div class="n">5</div><div class="t">gates de qualidade</div></div>
+    <div class="hc"><div class="n">0</div><div class="t">linha de código Python</div></div>
+  </div>
+</div>
+
+<!-- ── PRA QUE SERVE ── -->
+<section id="porque">
+  <div class="head rv">
+    <div class="lbl">Pra que serve</div>
+    <h2>O assistente genérico <em>não tem naipes.</em> Um squad, sim.</h2>
+    <p>A diferença não é ter mais prompts — é ter donos. Cada tarefa vai para quem tem autoridade exclusiva sobre ela, passa por um gate, e volta coerente com o resto da campanha.</p>
+  </div>
+  <div class="split">
+    <div class="pane rv" data-d="1">
+      <div class="ph"><span class="mk" style="background:rgba(183,89,47,.14)">✕</span>Claude Code sozinho</div>
+      <div class="li"><span class="ic">·</span>Um só "cérebro" faz estratégia, copy, design e tráfego — sem fronteira de autoridade.</div>
+      <div class="li"><span class="ic">·</span>Copy sai sem checagem anti-IA; visual sai com cara de template.</div>
+      <div class="li"><span class="ic">·</span>Página promete uma coisa, o anúncio promete outra — ninguém confere.</div>
+      <div class="li"><span class="ic">·</span>Cada pedido recomeça do zero, sem processo repetível.</div>
+    </div>
+    <div class="pane dark rv" data-d="2">
+      <div class="ph"><span class="mk" style="background:rgba(212,166,62,.2)">◆</span>Com o MEGA-SQUAD</div>
+      <div class="li"><span class="ic">→</span>Cada capability tem <b>exatamente um dono</b>. Zero sobreposição, zero disputa.</div>
+      <div class="li"><span class="ic">→</span>Toda copy passa por <b>/final-review</b>; todo visual por <b>/anti-ai-visual</b>.</div>
+      <div class="li"><span class="ic">→</span>O REGENTE roda <b>coerência cruzada</b>: mesma oferta, mesmo tom, mesma promessa.</div>
+      <div class="li"><span class="ic">→</span>Um pipeline previsível: pesquisa → estratégia → copy → design → tráfego.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUANDO USAR ── -->
+<section id="quando" class="band">
+  <div class="wrap" style="padding:0">
+    <div class="head rv">
+      <div class="lbl">Quando usar</div>
+      <h2>Da peça avulsa <em>ao funil inteiro</em></h2>
+      <p>O rigor é proporcional ao escopo: um hook não passa pelos cinco gates; uma campanha completa, sim. Estes são os pedidos que o squad resolve melhor que ninguém.</p>
+    </div>
+    <div class="cases">
+      <div class="case rv" data-d="1" style="--tc:var(--gold)">
+        <span class="tone"></span>
+        <div class="say">Quero uma página de vendas para o meu curso.</div>
+        <div class="flow-mini"><b>FARO</b> pesquisa → <b>BÚSSOLA</b> oferta → <b>VERSO</b> copy → <b>ATELIÊ</b> brandbook → <b>CONCRETO</b> HTML → <b>LUPA</b> CRO</div>
+        <div class="who">Funil de conversão · fluxo canônico</div>
+      </div>
+      <div class="case rv" data-d="2" style="--tc:var(--ocean)">
+        <span class="tone"></span>
+        <div class="say">Preciso de 30 variações de criativo pra Meta.</div>
+        <div class="flow-mini"><b>CÓDEX</b> define ângulos → <b>PALCO</b> escreve o lote → <b>FORJA</b> gera a arte → <b>ALCANCE</b> estrutura a campanha</div>
+        <div class="who">Estúdio de criativos em lote</div>
+      </div>
+      <div class="case rv" data-d="3" style="--tc:var(--plum)">
+        <span class="tone"></span>
+        <div class="say">Monta a identidade visual da marca.</div>
+        <div class="flow-mini"><b>ATELIÊ</b> cria o brandbook (paleta, tipografia, direção de arte) → gate <b>/anti-ai-visual</b> → vira base de toda peça</div>
+        <div class="who">Branding · pré-requisito de tudo</div>
+      </div>
+      <div class="case rv" data-d="4" style="--tc:var(--forest)">
+        <span class="tone"></span>
+        <div class="say">Escreve os 5 emails do lançamento.</div>
+        <div class="flow-mini"><b>PLUMA</b> recebe → <b>VERSO</b> escreve com skill /email-sequences → gate <b>/final-review</b> antes de sair</div>
+        <div class="who">Copy · sequência de nutrição</div>
+      </div>
+      <div class="case rv" data-d="5" style="--tc:var(--copper)">
+        <span class="tone"></span>
+        <div class="say">Analisa os números e diz onde vazou.</div>
+        <div class="flow-mini"><b>ÁBACO</b> lê CPL/ROAS/conversão, separa fato de inferência, aponta o gargalo → alimenta <b>BÚSSOLA</b> e <b>LUPA</b></div>
+        <div class="who">Analytics · diagnóstico por número</div>
+      </div>
+      <div class="case rv" data-d="6" style="--tc:var(--gold)">
+        <span class="tone"></span>
+        <div class="say">Campanha de lançamento completa.</div>
+        <div class="flow-mini">O <b>REGENTE</b> paraleliza VSL, página, emails e mídia partindo do mesmo briefing — e sincroniza tudo com o gate de coerência</div>
+        <div class="who">Multi-peça · o squad inteiro</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMO USAR: 3 MODOS ── -->
+<section id="como">
+  <div class="head rv">
+    <div class="lbl">Como usar · 3 modos de acionamento</div>
+    <h2>Fala natural, chamada direta <em>ou</em> por skill</h2>
+    <p>Depois de ativar com <code style="font-family:'Space Mono';background:var(--paper-2);padding:2px 8px;border-radius:6px;color:var(--copper)">/megasquad-on</code>, você conversa com o REGENTE de três jeitos — do mais automático ao mais cirúrgico.</p>
+  </div>
+  <div class="modes">
+    <div class="mode rv" data-d="1">
+      <div class="top">
+        <div class="num">01</div>
+        <h3>Implícito</h3>
+        <p>Descreva a demanda em português. O REGENTE classifica, afina o briefing, monta o plano e roteia. É o padrão.</p>
+      </div>
+      <div class="code mono"><span class="cm"># você digita</span><br>Quero um funil de captura<br>+ página + 3 emails<br>pro produto X.</div>
+    </div>
+    <div class="mode rv" data-d="2">
+      <div class="top">
+        <div class="num">02</div>
+        <h3>Direto</h3>
+        <p>Chame o agente pelo papel para pular o orquestrador e ir reto ao especialista.</p>
+      </div>
+      <div class="code mono"><span class="cm"># pula o REGENTE</span><br><span class="hl">@copywriter</span> escreve 10<br>hooks pro anúncio do<br>webinar.</div>
+    </div>
+    <div class="mode rv" data-d="3">
+      <div class="top">
+        <div class="num">03</div>
+        <h3>Por skill</h3>
+        <p>Termos-gatilho carregam a skill certa sozinhos. Mencionou GoHighLevel? A FORJA já carrega a skill de implementação.</p>
+      </div>
+      <div class="code mono"><span class="cm"># gatilho automático</span><br>Implementa essa página<br>no <span class="hl">GoHighLevel</span>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMEÇAR ── -->
+<section id="comecar" class="band">
+  <div class="wrap" style="padding:0">
+    <div class="head rv">
+      <div class="lbl">Como começar · em 3 passos</div>
+      <h2>Do zero à <em>primeira entrega</em></h2>
+      <p>Assumindo que os arquivos já foram instalados (ver o README do pacote). Se ainda não instalou, o README explica o import passo a passo no Claude Code.</p>
+    </div>
+    <div class="steps rv">
+      <div class="step">
+        <div class="mk serif"></div>
+        <div>
+          <h3>Ative o squad</h3>
+          <p>Numa sessão nova do Claude Code, rode <code>/megasquad-on</code>. O assistente assume o papel de REGENTE e se apresenta. Se algum agente der "agent not found", reinicie o Claude Code uma vez — o registro carrega no boot.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="mk serif"></div>
+        <div>
+          <h3>Descreva a demanda</h3>
+          <p>Fale o que você quer como resultado final concreto: uma página, uma VSL, uma campanha, uma identidade. Se faltar contexto (avatar, oferta, brandbook), o REGENTE faz de 1 a 4 perguntas cirúrgicas antes de rotear — ele nunca despacha briefing furado.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="mk serif"></div>
+        <div>
+          <h3>Aprove o plano e receba</h3>
+          <p>O REGENTE mostra o fluxo (o que roda em paralelo, o que é sequencial, quais gates se aplicam) e pede sua confirmação. Você aprova, ele dispara, e devolve a entrega já revisada e coerente. As entregas de projeto vão para <code>ENTREGAS PROJETOS/{cliente}/{projeto}/</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REGRAS ── -->
+<section id="regras">
+  <div class="head rv">
+    <div class="lbl">Bom saber</div>
+    <h2>O que o squad <em>sempre</em> faz — e nunca faz</h2>
+  </div>
+  <div class="rules-grid">
+    <div class="rbox do rv" data-d="1">
+      <h4>Sempre</h4>
+      <div class="r"><span class="s">✓</span>Estratégia antes de copy, brandbook antes de visual, revisão antes de entregar.</div>
+      <div class="r"><span class="s">✓</span>Roteia cada tarefa ao dono real da capability (autoridade exclusiva).</div>
+      <div class="r"><span class="s">✓</span>Roda os gates anti-IA de copy e de design proporcionais ao escopo.</div>
+      <div class="r"><span class="s">✓</span>Confere coerência cruzada: mesma oferta, tom e promessa em toda peça.</div>
+      <div class="r"><span class="s">✓</span>Português com acentuação correta em todas as entregas.</div>
+    </div>
+    <div class="rbox dont rv" data-d="2">
+      <h4>Nunca</h4>
+      <div class="r"><span class="s">✕</span>Inventar dado, case, número ou depoimento — regra constitucional.</div>
+      <div class="r"><span class="s">✕</span>Deixar um executor falar direto com outro (tudo passa pelo orquestrador).</div>
+      <div class="r"><span class="s">✕</span>O orquestrador escrever copy, desenhar ou rodar tática — ele só coordena.</div>
+      <div class="r"><span class="s">✕</span>Embutir contexto de um cliente na persona — o squad é genérico por projeto.</div>
+      <div class="r"><span class="s">✕</span>Entregar peça que não passou pelo gate exigido.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ── -->
+<section>
+  <div class="final rv">
+    <div class="aura"></div>
+    <h2 class="serif">Pare de reger sozinho. <em>Chame a orquestra.</em></h2>
+    <p>Um comando ativa 17 especialistas coordenados. Você descreve o resultado; eles tocam a mesma partitura.</p>
+    <div class="cmd"><span class="dot"></span><span>digite <b>/megasquad-on</b> no Claude Code</span></div>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+
+<footer>
+  MEGA-SQUAD · export para Claude Code · <b>17 agentes · 21 skills · 5 gates</b> · squad genérico, sem cliente embutido
+</footer>
+
+<script>
+(function(){
+  const els=document.querySelectorAll('.rv');
+  const showAll=()=>els.forEach(el=>el.classList.add('in'));
+  if(!('IntersectionObserver' in window)){showAll();return;}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(el=>io.observe(el));
+  setTimeout(showAll,4000); // rede de segurança
+})();
+</script>
+</body>
+</html>

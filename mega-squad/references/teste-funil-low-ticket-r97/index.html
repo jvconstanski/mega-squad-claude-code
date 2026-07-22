@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O ESQUELETO — o funil de entrada do seu negócio, montado no papel</title>
+<meta name="description" content="Saia desta página com o esqueleto completo do seu funil de entrada já montado no papel — não com mais um curso ensinando a montar. R$97.">
+
+<!-- ============================================================
+     FONTES (brandbook): Fraunces (display) + Geist (corpo) + Geist Mono (técnico)
+     display=swap para não bloquear LCP. Fallback premium: Manrope / Space Mono.
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN SYSTEM — tokens do brandbook "O ESQUELETO" (raio-X do funil)
+   Paleta: Carvão Drafting / Osso / Âmbar Cobre. Proporção 60/30/10.
+   ============================================================ */
+:root{
+  /* — cores — */
+  --color-bg:            #13161C;  /* Carvão Drafting (primária 60%) */
+  --color-bg-elevated:   #1B1F27;  /* Carvão Elevado (cards/blocos) */
+  --color-bg-deep:       #0E1116;  /* base da vinheta radial */
+  --color-ink:           #E8E2D4;  /* Osso — texto sobre escuro */
+  --color-ink-muted:     #A7A293;  /* Osso Apagado — secundário/caption */
+  --color-accent:        #C8853F;  /* Âmbar Cobre — CTA/decisão (10%) */
+  --color-accent-hover:  #D99A52;  /* Âmbar Quente — hover */
+  --color-axis:          #5C6B7A;  /* Aço Eixo — linhas técnicas */
+  --color-success:       #7E9B7A;  /* Verde Sálvia — garantia/checks */
+
+  /* — superfícies derivadas — */
+  --surface-card-border: rgba(232,226,212,0.10);
+  --surface-axis-line:   rgba(92,107,122,0.35);
+  --surface-amber-glow:  rgba(200,133,63,0.18);
+
+  /* — tipografia — */
+  --font-display:"Fraunces", Georgia, serif;
+  --font-body:"Geist","Manrope", system-ui, sans-serif;
+  --font-mono:"Geist Mono","Space Mono", ui-monospace, monospace;
+
+  /* fluid type (clamp) */
+  --fs-h1:   clamp(2.375rem, 1.1rem + 6.2vw, 4.5rem);   /* 38 → 72 */
+  --fs-h2:   clamp(1.875rem, 1.0rem + 3.9vw, 3rem);     /* 30 → 48 */
+  --fs-h3:   clamp(1.4375rem, 1.0rem + 2.0vw, 1.875rem);/* 23 → 30 */
+  --fs-quote:clamp(1.25rem, 0.9rem + 1.6vw, 1.625rem);  /* 20 → 26 */
+  --fs-lead: clamp(1.1875rem, 1.0rem + 0.9vw, 1.375rem);/* 19 → 22 */
+  --fs-body: clamp(1.0625rem, 1.0rem + 0.4vw, 1.1875rem);/*17 → 19 */
+  --fs-small:clamp(0.875rem, 0.83rem + 0.2vw, 0.9375rem);
+  --fs-kicker: clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem);
+
+  /* — spacing / ritmo — */
+  --space-section: clamp(80px, 12vh, 160px);
+  --container: 1180px;
+  --measure: 62ch; /* largura de leitura confortável */
+
+  /* — superfícies / atmosfera — */
+  --grad-mesa: radial-gradient(120% 80% at 50% 0%, #1B1F27 0%, #13161C 55%, #0E1116 100%);
+  --grad-eixo-ativo: linear-gradient(90deg, rgba(200,133,63,0) 0%, #C8853F 50%, rgba(200,133,63,0) 100%);
+  --grad-vinheta: radial-gradient(100% 120% at 50% 0%, rgba(232,226,212,0.04) 0%, rgba(232,226,212,0) 60%);
+  --bg-blueprint:
+     linear-gradient(rgba(92,107,122,.055) 1px, transparent 1px) 0 0/44px 44px,
+     linear-gradient(90deg, rgba(92,107,122,.055) 1px, transparent 1px) 0 0/44px 44px;
+
+  /* — sombras (radius variado por elemento, anti-pecado #8) — */
+  --shadow-bloco: 0 1px 0 rgba(232,226,212,.05) inset, 0 24px 60px -28px rgba(0,0,0,.7);
+  --shadow-cta:   0 10px 30px -8px rgba(200,133,63,.45);
+
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--color-bg);
+  color:var(--color-ink);
+  font-family:var(--font-body);
+  font-size:var(--fs-body);
+  line-height:1.65;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img,svg{ max-width:100%; display:block; }
+a{ color:inherit; }
+
+/* — grain de mesa de projeto (anti background chapado, pecado #7) — */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+
+/* ============================================================
+   LAYOUT — container + eixo-mestre vertical (margem de prancheta)
+   ============================================================ */
+.wrap{ position:relative; z-index:1; }
+.container{
+  width:100%;
+  max-width:var(--container);
+  margin-inline:auto;
+  padding-inline:clamp(20px, 5vw, 56px);
+}
+section{ position:relative; padding-block:var(--space-section); }
+
+/* eixo-mestre vertical no terço esquerdo (≤6% opacidade) */
+.wrap::before{
+  content:""; position:absolute; top:0; bottom:0;
+  left:max(28px, calc((100vw - var(--container))/2 + clamp(20px,5vw,56px)));
+  width:1px; background:rgba(92,107,122,.14); z-index:0; pointer-events:none;
+}
+@media (max-width:900px){ .wrap::before{ display:none; } }
+
+/* — kicker / label de eixo (mono âmbar) — */
+.eixo-label{
+  font-family:var(--font-mono);
+  font-size:var(--fs-kicker);
+  font-weight:500;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--color-accent);
+  display:inline-flex;
+  align-items:center;
+  gap:.7em;
+  margin:0 0 1.4rem;
+}
+.eixo-label::before{
+  content:""; width:26px; height:1px; background:var(--color-accent); display:inline-block;
+}
+
+/* — divisor de eixo com nó âmbar — */
+.eixo{ position:relative; height:1px; background:var(--surface-axis-line); max-width:var(--container); margin:0 auto; }
+.eixo .no{
+  position:absolute; left:50%; top:50%; width:7px; height:7px; border-radius:50%;
+  transform:translate(-50%,-50%); background:var(--color-accent);
+  box-shadow:0 0 0 4px rgba(200,133,63,.15);
+}
+
+/* ============================================================
+   TIPOGRAFIA
+   ============================================================ */
+h1,h2,h3{ font-family:var(--font-display); font-weight:900; line-height:1.05; margin:0 0 .6em; letter-spacing:-.015em; }
+h1{ font-size:var(--fs-h1); }
+h2{ font-size:var(--fs-h2); line-height:1.08; }
+h3{ font-size:var(--fs-h3); font-weight:600; line-height:1.18; letter-spacing:-.01em; }
+p{ margin:0 0 1.15em; max-width:var(--measure); }
+strong{ color:var(--color-ink); font-weight:600; }
+.lead{ font-size:var(--fs-lead); line-height:1.55; font-weight:500; }
+.muted{ color:var(--color-ink-muted); }
+.mono{ font-family:var(--font-mono); }
+.accent{ color:var(--color-accent); }
+
+.measure{ max-width:var(--measure); }
+.measure-narrow{ max-width:48ch; }
+
+/* destaque editorial (frase-âncora dentro de parágrafo isolado) */
+.pull{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-weight:400;
+  font-size:var(--fs-quote);
+  line-height:1.4;
+  color:var(--color-ink);
+  max-width:46ch;
+  padding-left:clamp(16px,3vw,28px);
+  border-left:2px solid var(--color-accent);
+  margin:2rem 0;
+}
+
+/* ============================================================
+   CTA — única superfície âmbar grande (squint test)
+   radius assimétrico 6px 14px 6px 14px (anti-pecado #8)
+   ============================================================ */
+.cta{
+  font-family:var(--font-body); font-weight:700; font-size:clamp(1rem,.95rem+.35vw,1.125rem);
+  letter-spacing:.005em; line-height:1.15;
+  color:#13161C; background:var(--color-accent);
+  padding:20px 38px; border:0; border-radius:6px 14px 6px 14px;
+  box-shadow:var(--shadow-cta); cursor:pointer; text-decoration:none;
+  display:inline-flex; align-items:center; justify-content:center; gap:.6em; flex-wrap:wrap;
+  transition:transform var(--transition-fast), background var(--transition-base), box-shadow var(--transition-base);
+  position:relative; max-width:100%;
+}
+.cta:hover{
+  background:var(--color-accent-hover); transform:translateY(-2px);
+  box-shadow:0 16px 40px -8px rgba(200,133,63,.55);
+}
+.cta:focus-visible{ outline:3px solid var(--color-accent-hover); outline-offset:3px; }
+.cta__spec{ font-family:var(--font-mono); font-weight:500; }
+.cta-microcopy{
+  font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.04em;
+  color:var(--color-ink-muted); margin-top:1rem; line-height:1.5;
+}
+.cta-microcopy .dot{ color:var(--color-accent); padding:0 .35em; }
+.cta-block{ margin-top:2rem; }
+
+@media (max-width:600px){
+  .cta{ width:100%; padding:22px 24px; }
+}
+
+/* ============================================================
+   EIXO 00 · HERO
+   split assimétrico: copy à esquerda 56% / diagrama do funil à direita 44%
+   ============================================================ */
+.hero{
+  min-height:100svh;
+  display:flex; align-items:center;
+  background:var(--grad-mesa);
+  padding-block:clamp(96px,14vh,150px);
+  overflow:hidden;
+}
+.hero::after{ /* grid blueprint sutil só no hero */
+  content:""; position:absolute; inset:0; background:var(--bg-blueprint);
+  -webkit-mask-image:radial-gradient(120% 90% at 60% 30%, #000 0%, transparent 75%);
+          mask-image:radial-gradient(120% 90% at 60% 30%, #000 0%, transparent 75%);
+  opacity:.9; pointer-events:none;
+}
+.hero .container{ position:relative; z-index:2; }
+.hero-grid{
+  display:grid; grid-template-columns:1fr; gap:clamp(40px,5vw,64px); align-items:center;
+}
+@media (min-width:980px){
+  .hero-grid{ grid-template-columns:1.18fr 0.95fr; }
+}
+.hero h1{ font-size:var(--fs-h1); letter-spacing:-.02em; margin-bottom:.5em; }
+.hero h1 .accent{ color:var(--color-accent); }
+.hero-sub{ font-size:var(--fs-lead); color:var(--color-ink); font-weight:500; line-height:1.5; max-width:54ch; margin-bottom:1.5rem; }
+.hero-sub strong{ color:var(--color-ink); }
+
+/* meta-prova: microtexto destacado sutil */
+.metaprova{
+  font-family:var(--font-display); font-style:italic; font-size:var(--fs-quote);
+  line-height:1.42; color:var(--color-ink); max-width:42ch;
+  padding:1.1rem 0 1.1rem 1.3rem; border-left:2px solid var(--color-accent);
+  margin:2rem 0;
+}
+
+/* ============================================================
+   DIAGRAMA DO FUNIL (a meta-prova visual) — blocos + eixos âmbar
+   ============================================================ */
+.funnel{
+  background:var(--color-bg-elevated);
+  border:1px solid var(--surface-card-border);
+  border-radius:4px 18px 4px 18px;
+  padding:clamp(22px,3vw,32px);
+  box-shadow:var(--shadow-bloco);
+  position:relative;
+}
+.funnel::before{ /* fita de eixo no topo */
+  content:""; position:absolute; left:0; right:0; top:0; height:2px; background:var(--grad-eixo-ativo);
+}
+.funnel-head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:1rem;
+  font-family:var(--font-mono); font-size:.75rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--color-ink-muted); margin-bottom:1.4rem;
+}
+.funnel-head .tag{ color:var(--color-accent); }
+.funnel-steps{ display:flex; flex-direction:column; gap:0; }
+.fstep{
+  position:relative; display:flex; align-items:center; gap:1rem;
+  padding:14px 16px; background:rgba(232,226,212,.025);
+  border:1px solid var(--surface-card-border);
+  border-radius:3px 9px 3px 9px;
+}
+.fstep .num{
+  font-family:var(--font-mono); font-size:.75rem; color:var(--color-ink-muted);
+  width:1.8em; flex:none;
+}
+.fstep .label{ font-weight:600; font-size:.98rem; flex:1; line-height:1.25; }
+.fstep .price{ font-family:var(--font-mono); font-weight:500; font-size:.95rem; color:var(--color-accent); flex:none; }
+.fstep--entry{ border-color:rgba(200,133,63,.45); background:rgba(200,133,63,.06); }
+.fstep--entry .label{ color:var(--color-ink); }
+/* conector de eixo vertical entre steps */
+.fconn{ width:1px; height:18px; background:var(--surface-axis-line); margin-left:calc(16px + .9em); position:relative; }
+.fconn::after{
+  content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:5px; height:5px; border-radius:50%; background:var(--color-accent); opacity:.55;
+}
+.funnel-foot{
+  margin-top:1.4rem; padding-top:1.1rem; border-top:1px dashed var(--surface-axis-line);
+  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em; line-height:1.6;
+  color:var(--color-ink-muted);
+}
+.funnel-foot .accent{ color:var(--color-accent); }
+
+/* ============================================================
+   BLOCOS DE TEXTO / SEÇÕES
+   ============================================================ */
+.section--narrow .container{ max-width:820px; }
+.section--alt{ background:var(--grad-mesa); }
+.section--deep{ background:var(--color-bg-deep); }
+
+/* split assimétrico para diagnóstico (texto + bullets deslocados) */
+.split{ display:grid; grid-template-columns:1fr; gap:clamp(32px,4vw,56px); align-items:start; }
+@media (min-width:920px){ .split{ grid-template-columns:1.05fr 0.95fr; } }
+
+/* lista de reconhecimento (bullets de dor) */
+.recog{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1rem; }
+.recog li{
+  position:relative; padding:16px 18px 16px 44px;
+  background:var(--color-bg-elevated); border:1px solid var(--surface-card-border);
+  border-radius:3px 11px 3px 11px; line-height:1.5; font-size:1.02rem;
+}
+.recog li::before{ /* nó-marcador SVG inline via CSS */
+  content:""; position:absolute; left:16px; top:21px; width:12px; height:12px; border-radius:50%;
+  border:1.5px solid var(--color-axis);
+  background:radial-gradient(circle at center, var(--color-accent) 0 2.5px, transparent 3px);
+}
+
+/* ============================================================
+   EIXO 03 · MECANISMO — passos numerados decididos de trás pra frente
+   ============================================================ */
+.section--mecanismo{ background:var(--color-bg-deep); }
+.section--mecanismo::before{
+  content:""; position:absolute; inset:0; background:var(--bg-blueprint); opacity:.7; pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+          mask-image:linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+}
+.section--mecanismo .container{ position:relative; z-index:1; }
+.steps{ display:flex; flex-direction:column; gap:1.1rem; margin-top:2.5rem; counter-reset:step; }
+.step{
+  position:relative; display:grid; grid-template-columns:auto 1fr; gap:clamp(16px,2.5vw,28px);
+  align-items:start;
+  background:var(--color-bg-elevated); border:1px solid var(--surface-card-border);
+  border-radius:4px 14px 4px 14px; padding:clamp(20px,3vw,28px);
+  box-shadow:var(--shadow-bloco);
+}
+.step__idx{
+  font-family:var(--font-mono); font-weight:500; color:var(--color-accent);
+  font-size:1.05rem; letter-spacing:.05em; padding-top:.1em;
+  display:flex; flex-direction:column; align-items:center; gap:.5rem;
+}
+.step__idx .ring{
+  width:38px; height:38px; border-radius:50%; border:1.5px solid var(--surface-card-border);
+  display:flex; align-items:center; justify-content:center; position:relative;
+}
+.step__idx .ring::after{
+  content:""; position:absolute; left:-7px; right:-7px; top:50%; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(200,133,63,.4), transparent);
+}
+.step__body h3{ margin-bottom:.35em; }
+.step__body h3 .lead-word{ color:var(--color-accent); }
+.step__body p{ margin-bottom:0; color:var(--color-ink); }
+.step__body p.muted{ color:var(--color-ink-muted); }
+.mecanismo-close{
+  margin-top:2.5rem; font-size:var(--fs-lead); font-weight:500; max-width:58ch; line-height:1.5;
+}
+.mecanismo-close .accent{ font-family:var(--font-display); font-style:italic; }
+
+/* ============================================================
+   EIXO · O QUE VOCÊ RECEBE (entregáveis) — assimétrico, não 3 cards
+   ============================================================ */
+.deliver{ display:flex; flex-direction:column; gap:0; margin-top:2.5rem; }
+.deliver__item{
+  display:grid; grid-template-columns:auto 1fr; gap:clamp(16px,2.5vw,30px);
+  padding:clamp(24px,3.5vw,34px) 0; border-top:1px solid var(--surface-axis-line);
+  align-items:start;
+}
+.deliver__item:last-child{ border-bottom:1px solid var(--surface-axis-line); }
+.deliver__node{
+  font-family:var(--font-mono); font-size:.8rem; color:var(--color-accent);
+  letter-spacing:.1em; padding-top:.35em; white-space:nowrap;
+}
+.deliver__item h3{ font-family:var(--font-display); font-weight:600; font-size:var(--fs-h3); margin-bottom:.4em; }
+.deliver__item p{ margin-bottom:0; color:var(--color-ink-muted); }
+.deliver__item p strong{ color:var(--color-ink); }
+
+/* ============================================================
+   EIXO 05 · OFERTA / STACK / PREÇO
+   ============================================================ */
+.section--oferta{ background:var(--grad-mesa); }
+.offer-card{
+  background:var(--color-bg-elevated); border:1px solid var(--surface-card-border);
+  border-radius:4px 20px 4px 20px; padding:clamp(28px,4vw,52px);
+  box-shadow:var(--shadow-bloco); position:relative; max-width:900px; margin:2.5rem auto 0;
+}
+.offer-card::before{ content:""; position:absolute; left:0; right:0; top:0; height:3px; background:var(--grad-eixo-ativo); }
+.stack-table{ width:100%; border-collapse:collapse; margin:1.8rem 0; font-size:1rem; }
+.stack-table th{
+  text-align:left; font-family:var(--font-mono); font-weight:500; font-size:.72rem;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--color-accent);
+  padding:0 14px 14px 0; border-bottom:1px solid var(--surface-axis-line);
+}
+.stack-table td{
+  padding:15px 14px 15px 0; border-bottom:1px solid rgba(92,107,122,.18);
+  vertical-align:top; line-height:1.4;
+}
+.stack-table td:first-child{ font-weight:600; color:var(--color-ink); padding-right:24px; }
+.stack-table td:last-child{ color:var(--color-ink-muted); }
+.stack-table tr:last-child td{ border-bottom:0; }
+
+.anchor-line{
+  font-family:var(--font-mono); font-size:.9rem; color:var(--color-ink-muted);
+  letter-spacing:.02em; line-height:1.7; margin:1.5rem 0 .5rem;
+}
+.price-row{
+  display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap;
+  margin:.5rem 0 1.5rem; padding-top:1.2rem; border-top:1px dashed var(--surface-axis-line);
+}
+.price-row .price-label{ font-family:var(--font-mono); font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; color:var(--color-ink-muted); }
+.price-row .price-value{ font-family:var(--font-display); font-weight:900; font-size:clamp(2.6rem,1.5rem+4vw,3.75rem); color:var(--color-accent); line-height:1; letter-spacing:-.02em; }
+.price-value small{ font-size:.4em; font-weight:500; color:var(--color-ink-muted); font-family:var(--font-mono); letter-spacing:.05em; }
+
+/* placeholder de dado real — visivelmente marcado */
+.ph{
+  display:inline; font-family:var(--font-mono); font-size:.82em; color:#D99A52;
+  background:rgba(200,133,63,.10); border:1px dashed rgba(200,133,63,.45);
+  border-radius:3px; padding:1px 7px; letter-spacing:.01em; white-space:normal;
+}
+
+/* ============================================================
+   BÔNUS (cada um derruba uma objeção)
+   ============================================================ */
+.bonus-list{ display:flex; flex-direction:column; gap:1.1rem; margin:2.5rem 0; }
+.bonus{
+  display:grid; grid-template-columns:auto 1fr; gap:clamp(14px,2.5vw,26px); align-items:start;
+  background:var(--color-bg-elevated); border:1px solid var(--surface-card-border);
+  border-left:2px solid var(--color-accent);
+  border-radius:0 12px 12px 0; padding:clamp(20px,3vw,28px);
+}
+.bonus__tag{
+  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--color-accent); white-space:nowrap; padding-top:.45em;
+}
+.bonus h3{ font-family:var(--font-display); font-weight:600; font-size:1.25rem; margin-bottom:.4em; }
+.bonus p{ margin-bottom:0; color:var(--color-ink-muted); }
+.bonus p .resolve{ color:var(--color-success); font-weight:600; }
+
+/* ============================================================
+   ORDER BUMP (caixa de checkout) — variante destacada
+   ============================================================ */
+.section--bump{ background:var(--color-bg-deep); }
+.bump{
+  max-width:680px; margin:0 auto; background:var(--color-bg-elevated);
+  border:1.5px solid rgba(200,133,63,.5); border-radius:5px 16px 5px 16px;
+  padding:clamp(22px,3.5vw,34px); position:relative;
+  box-shadow:0 0 0 4px rgba(200,133,63,.06), var(--shadow-bloco);
+}
+.bump__head{ display:flex; gap:14px; align-items:flex-start; margin-bottom:1.1rem; }
+.bump__check{
+  width:26px; height:26px; flex:none; border:2px solid var(--color-accent); border-radius:5px;
+  background:rgba(200,133,63,.12); position:relative; margin-top:2px;
+}
+.bump__check::after{
+  content:""; position:absolute; left:7px; top:2px; width:7px; height:13px;
+  border:solid var(--color-accent); border-width:0 2.5px 2.5px 0; transform:rotate(42deg);
+}
+.bump__title{ font-family:var(--font-display); font-weight:600; font-size:1.2rem; line-height:1.25; color:var(--color-ink); }
+.bump__title .price{ font-family:var(--font-mono); color:var(--color-accent); }
+.bump ul{ list-style:none; margin:1.1rem 0; padding:0; display:flex; flex-direction:column; gap:.7rem; }
+.bump ul li{ position:relative; padding-left:26px; line-height:1.45; font-size:1rem; color:var(--color-ink-muted); }
+.bump ul li::before{
+  content:""; position:absolute; left:2px; top:.55em; width:9px; height:9px; border-radius:50%;
+  border:1.5px solid var(--color-accent);
+}
+.bump__close{ font-weight:500; color:var(--color-ink); }
+.bump-label{ display:block; text-align:center; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--color-ink-muted); margin-bottom:1.2rem; }
+
+/* ============================================================
+   PROVA SOCIAL — placeholder + meta-prova
+   ============================================================ */
+.section--prova .container{ max-width:780px; }
+.proof-slot{
+  border:1px dashed rgba(200,133,63,.45); border-radius:4px 14px 4px 14px;
+  background:rgba(200,133,63,.05); padding:clamp(22px,3.5vw,32px); margin:1.8rem 0;
+}
+.proof-slot .ph{ background:none; border:0; padding:0; display:block; line-height:1.6; }
+.proof-card-tpl{
+  margin-top:1.4rem; padding:18px 20px; border-left:2px solid var(--surface-axis-line);
+  font-family:var(--font-display); font-style:italic; color:var(--color-ink-muted); font-size:1.05rem; line-height:1.5;
+}
+.proof-card-tpl .who{ display:block; font-family:var(--font-mono); font-style:normal; font-size:.78rem; letter-spacing:.06em; margin-top:.8rem; color:var(--color-ink-muted); }
+
+/* ============================================================
+   GARANTIA — selo Verde Sálvia
+   ============================================================ */
+.section--garantia{ background:var(--grad-mesa); }
+.guarantee{
+  display:grid; grid-template-columns:auto 1fr; gap:clamp(20px,3.5vw,40px); align-items:center;
+  max-width:880px; margin:0 auto; background:var(--color-bg-elevated);
+  border:1px solid rgba(126,155,122,.3); border-radius:4px 18px 4px 18px;
+  padding:clamp(26px,4vw,44px); box-shadow:var(--shadow-bloco);
+}
+@media (max-width:640px){ .guarantee{ grid-template-columns:1fr; text-align:left; } }
+.seal{
+  width:118px; height:118px; flex:none; position:relative;
+  display:flex; align-items:center; justify-content:center;
+}
+.guarantee h2{ font-size:var(--fs-h3); }
+.guarantee p{ margin-bottom:1em; color:var(--color-ink); }
+.guarantee p:last-child{ margin-bottom:0; }
+.guarantee p:last-child{ color:var(--color-ink-muted); }
+
+/* ============================================================
+   FAQ — accordion técnico (não cards iguais)
+   ============================================================ */
+.section--faq .container{ max-width:840px; }
+.faq{ margin-top:2.5rem; border-top:1px solid var(--surface-axis-line); }
+.faq details{ border-bottom:1px solid var(--surface-axis-line); }
+.faq summary{
+  list-style:none; cursor:pointer; padding:24px 48px 24px 36px; position:relative;
+  font-family:var(--font-display); font-weight:600; font-size:clamp(1.0625rem,1rem+.5vw,1.3rem);
+  line-height:1.35; color:var(--color-ink); transition:color var(--transition-fast);
+}
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary::before{ /* índice mono à esquerda */
+  content:attr(data-q); position:absolute; left:0; top:27px;
+  font-family:var(--font-mono); font-size:.75rem; color:var(--color-accent); letter-spacing:.06em;
+}
+.faq summary::after{ /* indicador +/− */
+  content:""; position:absolute; right:8px; top:50%; width:14px; height:14px;
+  transform:translateY(-50%);
+  background:
+    linear-gradient(var(--color-accent),var(--color-accent)) center/14px 1.5px no-repeat,
+    linear-gradient(var(--color-accent),var(--color-accent)) center/1.5px 14px no-repeat;
+  transition:transform var(--transition-base), opacity var(--transition-base);
+}
+.faq details[open] summary::after{ transform:translateY(-50%) rotate(90deg); opacity:.6; }
+.faq details[open] summary{ color:var(--color-accent); }
+.faq summary:hover{ color:var(--color-accent-hover); }
+.faq .answer{ padding:0 8px 26px 36px; color:var(--color-ink-muted); line-height:1.65; }
+.faq .answer p{ margin:0; max-width:64ch; }
+
+/* ============================================================
+   CTA FINAL + recap
+   ============================================================ */
+.section--final{ background:var(--color-bg-deep); }
+.section--final::before{
+  content:""; position:absolute; inset:0; background:var(--bg-blueprint); opacity:.5;
+  -webkit-mask-image:radial-gradient(110% 90% at 50% 50%, #000 0%, transparent 75%);
+          mask-image:radial-gradient(110% 90% at 50% 50%, #000 0%, transparent 75%);
+  pointer-events:none;
+}
+.section--final .container{ position:relative; z-index:1; max-width:820px; }
+.recap{ list-style:none; margin:2rem 0; padding:0; display:flex; flex-direction:column; gap:.85rem; max-width:60ch; }
+.recap li{ position:relative; padding-left:30px; line-height:1.45; }
+.recap li::before{
+  content:""; position:absolute; left:0; top:.5em; width:14px; height:1px; background:var(--color-accent);
+}
+.final-question{
+  font-family:var(--font-display); font-style:italic; font-size:var(--fs-quote); line-height:1.4;
+  color:var(--color-ink); max-width:54ch; margin:2.2rem 0;
+  padding-left:1.3rem; border-left:2px solid var(--color-accent);
+}
+
+/* PS */
+.section--ps{ background:var(--grad-mesa); }
+.section--ps .container{ max-width:720px; }
+.ps-label{ font-family:var(--font-mono); font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--color-accent); margin-bottom:1.2rem; }
+.section--ps p{ color:var(--color-ink); }
+
+/* ============================================================
+   RODAPÉ
+   ============================================================ */
+.footer{ background:var(--color-bg-deep); border-top:1px solid var(--surface-axis-line); padding-block:48px; }
+.wordmark{ font-family:var(--font-display); font-weight:900; font-size:1.4rem; letter-spacing:.04em; text-transform:uppercase; display:inline-flex; align-items:center; gap:.5em; color:var(--color-ink); }
+.wordmark .knot{ width:22px; height:22px; }
+.footer-tag{ font-family:var(--font-mono); font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--color-ink-muted); margin-top:.6rem; }
+.footer-disc{ font-size:.8125rem; color:var(--color-ink-muted); margin-top:1.5rem; max-width:60ch; line-height:1.6; }
+
+/* dev-note (placeholder de instrução para publicação) */
+.dev-note{
+  font-family:var(--font-mono); font-size:.72rem; color:#D99A52; letter-spacing:.02em;
+  background:rgba(200,133,63,.08); border:1px dashed rgba(200,133,63,.4);
+  border-radius:4px; padding:10px 14px; margin:1.4rem auto 0; max-width:680px; line-height:1.6;
+}
+
+/* ============================================================
+   ACESSIBILIDADE / MOTION
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}
+:focus-visible{ outline:2px solid var(--color-accent-hover); outline-offset:2px; }
+
+/* mobile fine-tune */
+@media (max-width:600px){
+  section{ padding-block:clamp(60px,10vh,90px); }
+  .pull, .metaprova, .final-question, .faq .answer{ padding-left:16px; }
+  .step{ grid-template-columns:1fr; }
+  .step__idx{ flex-direction:row; align-items:center; }
+  .step__idx .ring::after{ display:none; }
+  .deliver__item, .bonus, .bump__head{ grid-template-columns:1fr; }
+  .deliver__node, .bonus__tag{ padding-top:0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============================================================
+     EIXO 00 · HERO (above the fold)
+     ============================================================ -->
+<section class="hero" id="topo">
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- COPY -->
+      <div class="hero-copy">
+        <span class="eixo-label">Eixo 00 · O Funil de Entrada</span>
+        <p class="muted" style="font-family:var(--font-body);font-size:var(--fs-small);max-width:50ch;margin-bottom:1.5rem;letter-spacing:.01em;">
+          Para mentores, infoprodutores e especialistas que já tentaram montar um funil de entrada e ele não fechou a conta:
+        </p>
+
+        <h1>Saia desta página com o <span class="accent">esqueleto completo</span> do seu funil de entrada já montado no papel — não com mais um curso ensinando a montar.</h1>
+
+        <p class="hero-sub">
+          A oferta de R$97, os nomes dos produtos, os bônus, o order bump, o upsell e o downsell. Tudo decidido e customizado pro seu negócio pela <strong>Arquitetura de Funil Reversa</strong>. Você não sai sabendo como montar. Você sai com o funil montado.
+        </p>
+
+        <p class="metaprova">
+          E antes de eu te prometer qualquer coisa: repara nesta página. Ela é, ela mesma, um funil de entrada inteiro. Você está dentro de um agora.
+        </p>
+
+        <div class="cta-block">
+          <a href="#oferta" class="cta">Quero meu esqueleto pronto <span class="cta__spec">— R$97</span></a>
+          <p class="cta-microcopy">Acesso imediato <span class="dot">·</span> Garantia incondicional de 7 dias</p>
+        </div>
+      </div>
+
+      <!-- DIAGRAMA DO FUNIL (meta-prova visual — load-bearing) -->
+      <aside class="funnel" aria-label="Diagrama do funil de entrada desta própria página">
+        <div class="funnel-head">
+          <span>Raio-X · Este Funil</span>
+          <span class="tag">Ao vivo</span>
+        </div>
+        <div class="funnel-steps">
+          <div class="fstep fstep--entry">
+            <span class="num">01</span>
+            <span class="label">Oferta de entrada</span>
+            <span class="price">R$97</span>
+          </div>
+          <div class="fconn" aria-hidden="true"></div>
+          <div class="fstep">
+            <span class="num">02</span>
+            <span class="label">+ Order bump (checkout)</span>
+            <span class="price">+R$37</span>
+          </div>
+          <div class="fconn" aria-hidden="true"></div>
+          <div class="fstep">
+            <span class="num">03</span>
+            <span class="label">Upsell pós-compra</span>
+            <span class="price">R$197</span>
+          </div>
+          <div class="fconn" aria-hidden="true"></div>
+          <div class="fstep">
+            <span class="num">04</span>
+            <span class="label">Downsell (se recusar)</span>
+            <span class="price">R$67</span>
+          </div>
+        </div>
+        <div class="funnel-foot">
+          Você não está vendo uma <span class="accent">ilustração</span>.<br>
+          Esta é a estrutura que está rodando <span class="accent">em você</span> agora mesmo.
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<div class="eixo"><span class="no"></span></div>
+
+<!-- ============================================================
+     EIXO 01 · O CETICISMO (lead / abertura)
+     ============================================================ -->
+<section class="section--narrow" id="ceticismo">
+  <div class="container">
+    <span class="eixo-label">Eixo 01 · O Ceticismo</span>
+    <p class="lead">Você já viu promessa de funil mais vezes do que consegue contar.</p>
+    <p>"Monta seu produto de entrada." "Template de funil milionário." "Esteira de produtos que vende no automático." Você comprou pelo menos uma. E ela, provavelmente, ainda está parada numa pasta no seu computador.</p>
+    <p class="pull">Então não vou te prometer nada. Vou te mostrar.</p>
+    <p>Repara no que você está lendo. Esta página tem uma oferta principal de R$97. Daqui a pouco, no checkout, vai aparecer um item adicional por um valor menor. Depois da compra, uma oferta maior. E, se você recusar essa oferta maior, um plano B mais barato.</p>
+    <p>Isso tem nome. Chama-se <strong>funil de entrada low-ticket</strong>. Oferta + order bump + upsell + downsell.</p>
+    <p>E você está dentro de um inteiro, agora, enquanto lê.</p>
+    <p>Se essa estrutura está te fazendo considerar tirar R$97 do bolso por um produto que você ainda nem viu por dentro... é exatamente esse tipo de estrutura que você vai receber pronta pro seu negócio.</p>
+    <p class="lead" style="margin-bottom:0;">Não a minha. A sua.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     EIXO 02 · O DIAGNÓSTICO (problema + agitação) — split assimétrico
+     ============================================================ -->
+<section class="section--alt" id="diagnostico">
+  <div class="container">
+    <span class="eixo-label">Eixo 02 · O Diagnóstico</span>
+    <div class="split">
+      <div>
+        <h2>Deixa eu adivinhar onde você está.</h2>
+        <p>Não é que você não saiba o que é um funil. Você sabe. Você já leu, já assistiu aula, talvez já tenha montado um. O problema não é falta de informação.</p>
+        <p class="pull">O problema é que as peças não conversam entre si.</p>
+        <p>Você pegou uma página de captura de um lugar. Um order bump que copiou de alguém que parecia estar vendendo bem. Um upsell que você "achou que fazia sentido". Juntou tudo e colocou tráfego em cima.</p>
+        <p><strong>E aí a conta não fechou.</strong></p>
+      </div>
+      <div>
+        <!-- placeholder de avatar a validar, visivelmente marcado -->
+        <p class="muted" style="font-family:var(--font-mono);font-size:.78rem;letter-spacing:.06em;margin-bottom:1.2rem;">
+          Você está vivendo alguma destas?
+          <span class="ph">[SUPOSIÇÃO A VALIDAR — verbatim do @pesquisador]</span>
+        </p>
+        <ul class="recog">
+          <li>O seu produto de entrada vende, mas o que entra não cobre nem o que você gastou de tráfego.</li>
+          <li>Você não faz ideia do que colocar no order bump — então não colocou nada, ou colocou qualquer coisa.</li>
+          <li>Seu upsell tem uma conversão tão baixa que você desconfia que o problema é o preço, mas mexer no preço dá medo.</li>
+          <li>Toda vez que pensa em escalar, trava — porque escalar um funil que dá prejuízo só multiplica o prejuízo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="measure" style="margin-top:clamp(40px,5vw,64px);">
+      <p>Aqui está a parte que ninguém te falou.</p>
+      <p>Isso não é um problema de tática. Você não precisa de mais um order bump esperto ou de um headline melhor.</p>
+      <p class="pull">É um problema de arquitetura.</p>
+      <p>Um funil não é um amontoado de peças boas. É uma estrutura onde cada peça existe em função da outra, dentro de uma matemática que precisa fechar antes de você gastar o primeiro real em tráfego.</p>
+      <p>Quando a arquitetura está errada, não tem tática que salve. Você fica trocando os móveis de uma casa que foi construída na fundação errada.</p>
+      <p style="margin-bottom:0;">E cada lançamento que você faz nesse funil torto é mais dinheiro queimado pra descobrir, de novo, que ele não fecha a conta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EIXO 02.5 · A VIRADA + O GUIA
+     ============================================================ -->
+<section class="section--narrow" id="virada">
+  <div class="container">
+    <span class="eixo-label">Eixo 02 · A Virada</span>
+    <p>Agora pensa em quem você conhece que tem um funil de entrada que realmente fecha a conta.</p>
+    <p>Você acha que essa pessoa estudou mais funil que você? Que assistiu mais aulas, leu mais posts, comprou mais cursos?</p>
+    <p><strong>Quase nunca é isso.</strong></p>
+    <p>A diferença raramente é quantidade de conhecimento. É que, em algum momento, alguém entregou pra ela a estrutura certa já decidida. Uma planta. E ela só executou em cima.</p>
+    <p class="pull">É por isso que "aprender a montar funil" é a armadilha mais cara desse mercado.</p>
+    <p>Quando alguém te ensina a montar, transfere pra você a parte mais difícil e mais arriscada de todas: a decisão. Qual produto de entrada. Qual order bump. Qual upsell. A que preço. Em que ordem. Com qual matemática por trás.</p>
+    <p>Essa decisão é onde você trava. É onde você erra. É onde o curso de R$497 te abandona, com um caderno cheio de teoria e um funil que nunca saiu do papel.</p>
+    <p>O que muda o jogo não é aprender a decidir melhor.</p>
+    <p class="lead" style="margin-bottom:0;">É receber a decisão pronta.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     EIXO 03 · O MECANISMO — Arquitetura de Funil Reversa
+     ============================================================ -->
+<section class="section--mecanismo" id="mecanismo">
+  <div class="container">
+    <span class="eixo-label">Eixo 03 · O Mecanismo</span>
+    <h2 class="measure">Existe um jeito de montar funil que quase ninguém usa, porque é o contrário do que parece intuitivo.</h2>
+    <p class="lead measure">Eu chamo de <span class="accent" style="font-family:var(--font-display);font-style:italic;">Arquitetura de Funil Reversa.</span></p>
+    <p class="measure">Quase todo mundo monta o funil da frente para trás e de baixo para cima. Cria primeiro o produto principal. Depois improvisa um produto de entrada. Depois "vê o que dá" de order bump. E deixa o upsell por último, no improviso.</p>
+    <p class="measure">O resultado é previsível: um funil cujas peças não foram desenhadas para fechar a conta entre si. Funciona tecnicamente. Não funciona financeiramente.</p>
+    <p class="measure"><strong>A Arquitetura de Funil Reversa inverte a ordem da decisão.</strong> Ela começa pela matemática e decide de trás para frente:</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step__idx"><span class="ring">01</span></div>
+        <div class="step__body">
+          <h3><span class="lead-word">Primeiro, o número.</span></h3>
+          <p>Quanto cada comprador precisa valer, em média, para o seu tráfego se pagar e ainda sobrar. Esse é o ticket-alvo. Tudo no funil existe para chegar nesse número.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__idx"><span class="ring">02</span></div>
+        <div class="step__body">
+          <h3><span class="lead-word">O upsell e o downsell.</span></h3>
+          <p>Porque é atrás da entrada que mora o lucro. É o upsell que faz a conta fechar, então ele é decidido cedo, não por último.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__idx"><span class="ring">03</span></div>
+        <div class="step__body">
+          <h3><span class="lead-word">O order bump.</span></h3>
+          <p>Desenhado com um trabalho só: fechar a distância entre os R$97 da entrada e o ticket-alvo que o funil precisa atingir.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__idx"><span class="ring">04</span></div>
+        <div class="step__body">
+          <h3><span class="lead-word">A oferta de entrada de R$97.</span></h3>
+          <p>Calibrada para o máximo de conversão, não para o máximo de lucro. A entrada é a porta. Ela não precisa ser lucrativa sozinha — precisa fazer o máximo de gente entrar. O lucro está nas salas de dentro.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__idx"><span class="ring">05</span></div>
+        <div class="step__body">
+          <h3><span class="lead-word">Por último, os nomes e os bônus.</span></h3>
+          <p>Definidos para servir a estrutura que já foi decidida. Nome e bônus são a roupa. Você não escolhe a roupa antes de saber o corpo.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="mecanismo-close measure">Quando você monta nessa ordem, acontece uma coisa que o jeito comum nunca entrega: o funil fecha a conta antes de existir. No papel. Antes de você gastar o primeiro real em anúncio.</p>
+    <p class="mecanismo-close measure" style="margin-top:1rem;">É essa estrutura, decidida nessa ordem e customizada pro seu negócio, que eu chamo de <span class="accent">o esqueleto.</span></p>
+  </div>
+</section>
+
+<div class="eixo"><span class="no"></span></div>
+
+<!-- ============================================================
+     EIXO 04 · O QUE VOCÊ RECEBE (produto + entregáveis)
+     ============================================================ -->
+<section id="produto">
+  <div class="container">
+    <span class="eixo-label">Eixo 04 · O Que Você Leva</span>
+    <h2 class="measure">Então vamos ser exatos sobre o que você leva.</h2>
+    <p class="lead measure"><strong>O ESQUELETO</strong> é o esqueleto completo do seu funil de entrada, montado no papel pela Arquitetura de Funil Reversa, customizado para o seu negócio e entregue pronto para executar.</p>
+    <p class="measure">Não é um curso. Não é um template em branco esperando você preencher. É a estrutura óssea inteira do seu funil, já decidida. Você só veste com a sua execução.</p>
+
+    <div class="deliver">
+      <div class="deliver__item">
+        <span class="deliver__node">— 01</span>
+        <div>
+          <h3>A estratégia completa do seu low-ticket.</h3>
+          <p>A Arquitetura de Funil Reversa aplicada ao seu negócio — o ticket-alvo, a ordem das decisões, a lógica de cada peça. Você vai entender por que cada osso está onde está. <strong>É a diferença entre ter um funil e saber por que ele funciona.</strong></p>
+        </div>
+      </div>
+      <div class="deliver__item">
+        <span class="deliver__node">— 02</span>
+        <div>
+          <h3>Os nomes dos seus produtos, validados.</h3>
+          <p>Entrada, order bump, upsell, downsell. Nomes que vendem, prontos para usar — porque <strong>"não saber como chamar pra vender" não pode ser o que segura o seu lançamento.</strong></p>
+        </div>
+      </div>
+      <div class="deliver__item">
+        <span class="deliver__node">— 03</span>
+        <div>
+          <h3>Os bônus desenhados para aumentar a conversão.</h3>
+          <p>Não bônus de encher linguiça. Bônus pensados para derrubar a objeção específica que faz o seu comprador hesitar no checkout. <strong>Cada um com uma função na arquitetura.</strong></p>
+        </div>
+      </div>
+      <div class="deliver__item">
+        <span class="deliver__node">— 04</span>
+        <div>
+          <h3>O order bump estruturado.</h3>
+          <p>A oferta adicional do checkout, desenhada para elevar o seu ticket médio sem fricção — <strong>para fechar a distância entre o preço de entrada e o número que o seu funil precisa atingir.</strong></p>
+        </div>
+      </div>
+      <div class="deliver__item">
+        <span class="deliver__node">— 05</span>
+        <div>
+          <h3>O upsell e o downsell já estruturados.</h3>
+          <p>A oferta, o preço, a promessa e a ordem de cada um. <strong>A parte onde mora o lucro que viabiliza o seu tráfego, decidida</strong> — não deixada para o improviso.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="lead measure" style="margin-top:clamp(40px,5vw,56px);margin-bottom:0;">Quando você terminar de ler o seu esqueleto, você vai ter na mão o que normalmente sai de uma reunião de estratégia de quatro dígitos: o seu funil de entrada inteiro, decidido, pronto para você tirar do papel.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     EIXO 05 · A OFERTA · STACK · PREÇO
+     ============================================================ -->
+<section class="section--oferta" id="oferta">
+  <div class="container">
+    <span class="eixo-label">Eixo 05 · A Oferta</span>
+    <h2 class="measure">Vamos falar de quanto isso vale. De forma honesta, porque você já tem faro pra número inflado.</h2>
+    <p class="measure">Eu não vou somar bônus de mentira pra te mostrar um "valor total de R$4.997". Você não acreditaria, e com razão.</p>
+    <p class="measure">A âncora real é simples: o que custaria contratar alguém para tomar essas decisões por você.</p>
+    <p class="measure">Um estrategista que desenha um funil de entrada do zero — com a matemática, a estrutura, os nomes, o order bump, o upsell e o downsell — cobra <span class="ph">[INSERIR DADO REAL — faixa de consultoria, ex: R$X.XXX a R$Y.XXX]</span> por esse trabalho.</p>
+
+    <div class="offer-card">
+      <span class="eixo-label" style="margin-bottom:1.2rem;">O que está incluído no esqueleto</span>
+      <table class="stack-table">
+        <thead>
+          <tr><th>O que você recebe</th><th>O que resolve</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Estratégia completa do seu low-ticket (Arquitetura de Funil Reversa aplicada)</td><td>A decisão arquitetural pronta — você para de adivinhar</td></tr>
+          <tr><td>Nomes dos produtos validados (entrada, bump, upsell, downsell)</td><td>"Não sei como nomear pra vender" sai da frente</td></tr>
+          <tr><td>Bônus desenhados para aumentar conversão</td><td>A hesitação no checkout cai</td></tr>
+          <tr><td>Order bump estruturado</td><td>O ticket médio sobe e a conta fecha</td></tr>
+          <tr><td>Upsell + downsell estruturados</td><td>O lucro que paga o tráfego, decidido</td></tr>
+        </tbody>
+      </table>
+
+      <p class="anchor-line">Valor de mercado de um estrategista para montar isso: <span class="ph">[INSERIR DADO REAL]</span></p>
+
+      <div class="price-row">
+        <span class="price-label">Seu investimento hoje</span>
+        <span class="price-value">R$97</span>
+      </div>
+
+      <p>E o motivo de eu conseguir entregar por R$97 está na sua frente: esta página é, ao mesmo tempo, o produto e a prova dele. Você não está pagando pela minha promessa. Está pagando por uma estrutura que você já viu funcionar — em você.</p>
+      <p>Agora coloca o R$97 do outro lado da balança. Do outro lado não está "R$0 se eu não comprar". Do outro lado está o seu próximo lançamento rodando num funil torto. Mais tráfego queimado pra descobrir, de novo, que a conta não fecha.</p>
+      <p style="margin-bottom:0;"><strong>R$97 é mais barato que um único dia de anúncio jogado num funil que nunca foi desenhado pra dar certo.</strong></p>
+
+      <div class="cta-block">
+        <a href="#oferta" class="cta">Quero meu esqueleto pronto <span class="cta__spec">— R$97</span></a>
+        <p class="cta-microcopy">Acesso imediato após a compra <span class="dot">·</span> Garantia incondicional de 7 dias</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EIXO 05.5 · BÔNUS (cada um derruba uma objeção)
+     ============================================================ -->
+<section class="section--deep" id="bonus">
+  <div class="container">
+    <span class="eixo-label">Eixo 05 · Os Bônus</span>
+    <h2 class="measure">Junto com o esqueleto, você recebe três coisas que existem por um motivo só:</h2>
+    <p class="lead measure">Tirar os obstáculos que costumam travar você entre "recebi o plano" e "o funil está no ar".</p>
+
+    <div class="bonus-list">
+      <div class="bonus">
+        <span class="bonus__tag">Bônus 01</span>
+        <div>
+          <h3>O Guia de Customização</h3>
+          <p>Como adaptar cada osso do esqueleto à realidade do seu nicho, do seu ticket e da sua audiência. Para a hora em que bater a dúvida "será que isso serve exatamente pro meu caso?" — a resposta já estar no material. <span class="resolve">Resolve a objeção de "vai ser genérico".</span></p>
+        </div>
+      </div>
+      <div class="bonus">
+        <span class="bonus__tag">Bônus 02</span>
+        <div>
+          <h3>O Banco de Order Bumps por Tipo de Oferta</h3>
+          <p>Exemplos de order bump que funcionam, organizados por tipo de produto de entrada, para você ver o raciocínio por trás de cada um e reconhecer o seu. <span class="resolve">Resolve "não faço ideia do que oferecer no bump".</span></p>
+        </div>
+      </div>
+      <div class="bonus">
+        <span class="bonus__tag">Bônus 03</span>
+        <div>
+          <h3>O Mapa de Sequência de Tela</h3>
+          <p>A ordem exata em que cada oferta aparece pro comprador — entrada, bump, upsell, downsell — para você não montar na sequência errada e perder venda por causa de posição. <span class="resolve">Resolve "tenho as peças mas não sei a ordem".</span></p>
+        </div>
+      </div>
+    </div>
+
+    <p class="measure" style="margin-bottom:0;">Repara que nenhum desses bônus é "conteúdo extra pra parecer mais". Cada um existe para fechar uma lacuna específica entre você e o funil pronto. É assim que bônus deveria funcionar dentro de uma arquitetura — e é assim que você vai aprender a usá-los no seu próprio funil.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     EIXO 05.6 · ORDER BUMP (caixa de checkout)
+     Nota: implementado de fato — a meta-prova exige que ele exista.
+     ============================================================ -->
+<section class="section--bump" id="order-bump">
+  <div class="container">
+    <span class="bump-label">— Prévia da caixa do checkout —</span>
+    <div class="bump">
+      <div class="bump__head">
+        <span class="bump__check" aria-hidden="true"></span>
+        <span class="bump__title">SIM, quero adicionar <em>Os Números Prontos</em> por <span class="price">+R$37</span></span>
+      </div>
+      <p>Você vai receber o esqueleto. Agora pega a matemática que prova que ele fecha a conta — antes de você gastar o primeiro real em tráfego.</p>
+      <p><strong>Os Números Prontos</strong> é a calculadora da Arquitetura de Funil Reversa, já montada. Você pluga os seus números (preço, custo de tráfego estimado, conversões) e vê na hora:</p>
+      <ul>
+        <li>o seu ticket-alvo — quanto cada comprador precisa valer pra conta fechar</li>
+        <li>o ponto de equilíbrio do seu tráfego</li>
+        <li>o lucro projetado por comprador no seu funil</li>
+      </ul>
+      <p class="bump__close" style="margin-bottom:0;">O esqueleto te dá a estrutura. Os Números Prontos te dão a prova de que ela se sustenta. Adicione por R$37 e nunca mais coloque tráfego no escuro.</p>
+    </div>
+    <p class="dev-note">Nota de implementação (@pixel): esta caixa vai no checkout com checkbox real. A promessa do Eixo 01 ("daqui a pouco, no checkout, vai aparecer um item adicional") precisa bater com a presença real do bump.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     EIXO 06 · GARANTIA (risco invertido)
+     ============================================================ -->
+<section class="section--garantia" id="garantia">
+  <div class="container">
+    <span class="eixo-label">Eixo 06 · A Garantia</span>
+    <div class="guarantee">
+      <!-- selo SVG custom (Verde Sálvia) — não selo de banco de imagem -->
+      <div class="seal" aria-hidden="true">
+        <svg width="118" height="118" viewBox="0 0 118 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="59" cy="59" r="51" stroke="#7E9B7A" stroke-width="1.5" opacity="0.55"/>
+          <circle cx="59" cy="59" r="44" stroke="#7E9B7A" stroke-width="1" stroke-dasharray="3 5" opacity="0.4"/>
+          <line x1="8" y1="59" x2="110" y2="59" stroke="#5C6B7A" stroke-width="0.75" opacity="0.4"/>
+          <line x1="59" y1="8" x2="59" y2="110" stroke="#5C6B7A" stroke-width="0.75" opacity="0.4"/>
+          <text x="59" y="50" text-anchor="middle" font-family="Fraunces, serif" font-weight="900" font-size="30" fill="#E8E2D4">7</text>
+          <text x="59" y="68" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="8.5" letter-spacing="2.2" fill="#A7A293">DIAS</text>
+          <text x="59" y="86" text-anchor="middle" font-family="'Geist Mono', monospace" font-size="6" letter-spacing="1.6" fill="#7E9B7A">INCONDICIONAL</text>
+          <circle cx="59" cy="59" r="2.5" fill="#C8853F"/>
+        </svg>
+      </div>
+      <div>
+        <h2>A garantia aqui é incondicional. Sete dias, sem perguntas.</h2>
+        <p>Você entra, lê o esqueleto inteiro, vê a estratégia, os nomes, os bônus, o order bump, o upsell e o downsell montados pro seu negócio.</p>
+        <p>Se em sete dias você achar que não vale muito mais do que os R$97 que pagou, você me manda uma mensagem e eu devolvo tudo. Não pergunto por quê. Não tento te convencer a ficar.</p>
+        <p style="margin-bottom:0;">O risco é todo meu, e eu assumo ele sem pestanejar por um motivo bem específico: eu sei o que esta página acabou de fazer com você. Se a estrutura foi forte o suficiente pra te trazer até aqui, ela vai ser forte o suficiente quando estiver trabalhando pelo seu negócio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EIXO 07 · PROVA SOCIAL (placeholder + meta-prova)
+     ============================================================ -->
+<section class="section--prova" id="prova">
+  <div class="container">
+    <span class="eixo-label">Eixo 07 · A Prova</span>
+    <p class="lead">Aqui é onde a maioria das páginas te mostra dez prints de gente comemorando resultado.</p>
+    <p>Eu vou ser direto sobre isso.</p>
+
+    <div class="proof-slot">
+      <span class="ph">[INSERIR DADO REAL — quando houver depoimentos e resultados reais de clientes, inserir aqui: 3 a 6 depoimentos com nome, foto/print real e resultado específico. Variar entre nichos e entre resultado rápido e resultado de prazo maior. NÃO inventar.]</span>
+      <div class="proof-card-tpl">
+        "[Frase do cliente com o resultado específico — o que mudou no funil dele, número se houver]"
+        <span class="who">— [Nome], [nicho/profissão do cliente]</span>
+      </div>
+    </div>
+
+    <p>Enquanto isso, a prova mais honesta que eu tenho de que esta arquitetura funciona é a que você não consegue ignorar: <strong>ela está acontecendo com você.</strong></p>
+    <p>Você chegou aqui por um anúncio ou um link. Leu até este ponto. Está considerando R$97 por um produto que ainda não viu por dentro, e até pensando em adicionar mais R$37 no order bump.</p>
+    <p style="margin-bottom:0;">Isso não é sorte. É a Arquitetura de Funil Reversa funcionando em tempo real. A mesma que você vai receber pronta.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     EIXO 08 · FAQ (accordion)
+     ============================================================ -->
+<section class="section--faq" id="faq">
+  <div class="container">
+    <span class="eixo-label">Eixo 08 · Objeções</span>
+    <h2 class="measure">As perguntas que você está fazendo agora.</h2>
+
+    <div class="faq">
+      <details>
+        <summary data-q="01">Isso serve pro meu nicho? Meu negócio é diferente.</summary>
+        <div class="answer"><p>O esqueleto não é um modelo genérico — ele é customizado pro seu negócio. A Arquitetura de Funil Reversa parte dos seus números e da sua oferta, não de um molde pronto. Seja você mentor, infoprodutor, consultor, terapeuta ou especialista que digitalizou, a estrutura é desenhada a partir do que você vende. O Guia de Customização (Bônus 1) existe justamente pra isso.</p></div>
+      </details>
+      <details>
+        <summary data-q="02">Já comprei curso de funil e não saiu do papel. Por que com esse vai ser diferente?</summary>
+        <div class="answer"><p>Porque curso te dá a tarefa de decidir, e a decisão é onde você travou. Aqui a decisão já vem tomada — você recebe o funil montado, não a teoria pra montar. E pra parte de execução, existe um caminho guiado depois da compra. Você nunca fica sozinho com um caderno de teoria.</p></div>
+      </details>
+      <details>
+        <summary data-q="03">R$97 por um documento? Parece pouco e ao mesmo tempo parece caro pra um PDF.</summary>
+        <div class="answer"><p>Não é um documento, é uma decisão. A mesma decisão arquitetural que um estrategista cobra <span class="ph">[INSERIR DADO REAL]</span> pra tomar. O formato é enxuto de propósito — você não precisa de 200 páginas, precisa do funil certo decidido. R$97 é menos do que um dia de tráfego queimado num funil torto.</p></div>
+      </details>
+      <details>
+        <summary data-q="04">Posso deixar pra depois?</summary>
+        <div class="answer"><p>Pode. Mas "depois" tem um custo que não aparece no boleto: cada lançamento que você faz antes de consertar a arquitetura é tráfego pago jogado num funil que não fecha a conta. Adiar não é neutro. É continuar pagando pra errar.</p></div>
+      </details>
+      <details>
+        <summary data-q="05">E se eu não souber colocar o esqueleto em prática?</summary>
+        <div class="answer"><p>O esqueleto resolve a decisão. Pra execução, logo após a compra você vê uma oferta opcional — Esqueleto Executado — que mostra o passo a passo de tirar cada osso do papel e colocar no ar. Se ela não fizer sentido pro seu momento, tem uma versão mais enxuta. De qualquer forma, você nunca fica preso na parte técnica sozinho.</p></div>
+      </details>
+      <details>
+        <summary data-q="06">Quando eu recebo?</summary>
+        <div class="answer"><p>Na hora. É um produto digital com acesso imediato após a confirmação do pagamento. Você pode estar lendo o seu esqueleto em poucos minutos.</p></div>
+      </details>
+      <details>
+        <summary data-q="07">E se eu ler e não gostar?</summary>
+        <div class="answer"><p>Você tem sete dias de garantia incondicional. Lê tudo, e se não valer o que pagou, devolvo os R$97 sem perguntar nada.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EIXO 09 · CTA FINAL + RECAP
+     ============================================================ -->
+<section class="section--final" id="final">
+  <div class="container">
+    <span class="eixo-label">Eixo 09 · A Decisão</span>
+    <h2 class="measure">Então é isso. Sem rodeio.</h2>
+    <p class="measure">Você está numa página que é, ela mesma, o tipo de funil que você quer ter. Oferta de entrada, order bump, upsell, downsell. Funcionando em você enquanto você lê.</p>
+    <p class="measure">Por R$97, você sai daqui com esse mesmo tipo de estrutura montado pro seu negócio:</p>
+
+    <ul class="recap">
+      <li>A estratégia completa do seu low-ticket, pela Arquitetura de Funil Reversa</li>
+      <li>Os nomes dos seus produtos, validados</li>
+      <li>Os bônus desenhados pra aumentar a sua conversão</li>
+      <li>O order bump que faz o seu ticket médio fechar a conta</li>
+      <li>O upsell e o downsell onde mora o seu lucro</li>
+      <li>E três bônus que tiram os obstáculos entre o plano e o funil no ar</li>
+    </ul>
+
+    <p class="measure">Com sete dias de garantia incondicional. Se não valer muito mais que R$97, você pega o seu dinheiro de volta.</p>
+
+    <p class="final-question">A única pergunta que sobra é simples. Você vai sair desta página com o esqueleto pronto, ou vai sair pra montar mais um funil no escuro e descobrir, no próximo lançamento, que a conta de novo não fechou?</p>
+
+    <div class="cta-block">
+      <a href="#oferta" class="cta">Quero meu esqueleto pronto <span class="cta__spec">— R$97</span></a>
+      <p class="cta-microcopy">Acesso imediato <span class="dot">·</span> Garantia incondicional de 7 dias <span class="dot">·</span> Sua estrutura, customizada</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PS FINAL
+     ============================================================ -->
+<section class="section--ps" id="ps">
+  <div class="container">
+    <p class="ps-label">P.S. — Lê isto antes de fechar a página.</p>
+    <p>Você reparou que, do começo até aqui, eu não te chamei de "incrível", não falei em "revolucionário", não te mostrei um print de Lamborghini.</p>
+    <p>Eu só fiz uma coisa: te coloquei dentro de um funil de entrada bem desenhado e deixei ele trabalhar.</p>
+    <p>Se funcionou — e você está aqui embaixo, ainda lendo, então funcionou pelo menos um pouco — imagina essa mesma estrutura apontada pro seu negócio, vendendo o que você sabe fazer.</p>
+    <p><strong>É isso que custa R$97. E é por isso que eu durmo tranquilo dando garantia incondicional.</strong></p>
+    <div class="cta-block">
+      <a href="#oferta" class="cta">Quero meu esqueleto pronto <span class="cta__spec">— R$97</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RODAPÉ
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <span class="wordmark">
+      <svg class="knot" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="32" r="20" stroke="#E8E2D4" stroke-width="2.5"/>
+        <line x1="6" y1="32" x2="58" y2="32" stroke="#C8853F" stroke-width="1.5"/>
+        <circle cx="32" cy="32" r="3.5" fill="#C8853F"/>
+      </svg>
+      O Esqueleto
+    </span>
+    <p class="footer-tag">O esqueleto completo do seu funil de entrada</p>
+    <p class="footer-disc">Esta é uma página de demonstração de funil low-ticket. Produto e dados de prova social a serem preenchidos antes da publicação. Os campos marcados em âmbar tracejado (<span class="ph">[INSERIR DADO REAL]</span>) e a suposição de avatar precisam ser substituídos por dado verificado antes de ir ao ar.</p>
+  </div>
+</footer>
+
+</div><!-- /.wrap -->
+</body>
+</html>
